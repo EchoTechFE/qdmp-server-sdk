@@ -61,6 +61,60 @@ public final class RouteMeta {
       Collections.unmodifiableList(
           Arrays.asList(
       new Entry(
+          "islandSearch",
+          "GET",
+          "/island/v1/search",
+          "standard",
+          true),
+      new Entry(
+          "islandIsJoined",
+          "GET",
+          "/island/v1/isJoined",
+          "standard",
+          true),
+      new Entry(
+          "islandJoined",
+          "GET",
+          "/island/v1/joined",
+          "standard",
+          true),
+      new Entry(
+          "tagFollow",
+          "POST",
+          "/tag/v1/follow",
+          "standard",
+          true),
+      new Entry(
+          "tagFollowing",
+          "GET",
+          "/tag/v1/following",
+          "standard",
+          true),
+      new Entry(
+          "c2cGamePriceLine",
+          "POST",
+          "/c2c-openapi/v1/gamePriceLine",
+          "standard",
+          true),
+      new Entry(
+          "c2cGamePriceModule",
+          "POST",
+          "/c2c-openapi/v1/gamePriceModule",
+          "standard",
+          true),
+      new Entry(
+          "c2cPing",
+          "GET",
+          "/c2c-openapi/v1/ping",
+          "standard",
+          true),
+      new Entry(
+          "ocrRecognize",
+          "POST",
+          "/ocr/v1/recognize",
+          "standard",
+          true),
+      new Entry(
           "authToken",
           "POST",
           "/auth/v1/token",

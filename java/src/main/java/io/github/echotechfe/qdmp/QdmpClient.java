@@ -1,10 +1,12 @@
 package io.github.echotechfe.qdmp;
 
 import io.github.echotechfe.qdmp.auth.QdmpAuth;
+import io.github.echotechfe.qdmp.groups.C2cGroup;
 import io.github.echotechfe.qdmp.groups.CommentGroup;
 import io.github.echotechfe.qdmp.groups.GenaiGroup;
 import io.github.echotechfe.qdmp.groups.IslandGroup;
 import io.github.echotechfe.qdmp.groups.MarkGroup;
+import io.github.echotechfe.qdmp.groups.OcrGroup;
 import io.github.echotechfe.qdmp.groups.PostGroup;
 import io.github.echotechfe.qdmp.groups.SpuGroup;
 import io.github.echotechfe.qdmp.groups.TagGroup;
@@ -29,6 +31,8 @@ public final class QdmpClient {
   private final CommentGroup comment;
   private final WishSpuGroup wishspu;
   private final GenaiGroup genai;
+  private final C2cGroup c2c;
+  private final OcrGroup ocr;
 
   /**
    * Creates a new client from the given configuration, wiring a single shared HTTP transport into
@@ -58,6 +62,8 @@ public final class QdmpClient {
     this.comment = new CommentGroup(transport);
     this.wishspu = new WishSpuGroup(transport);
     this.genai = new GenaiGroup(transport);
+    this.c2c = new C2cGroup(transport);
+    this.ocr = new OcrGroup(transport);
   }
 
   public QdmpAuth auth() {
@@ -98,5 +104,13 @@ public final class QdmpClient {
 
   public GenaiGroup genai() {
     return genai;
+  }
+
+  public C2cGroup c2c() {
+    return c2c;
+  }
+
+  public OcrGroup ocr() {
+    return ocr;
   }
 }

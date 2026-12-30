@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"strconv"
+	"strings"
 
 	"github.com/EchoTechFE/qdmp-server-sdk/go/generated"
 )
@@ -94,4 +96,63 @@ func (g *TagGroup) Search(ctx context.Context, qdmpCtx Context, params generated
 		return nil, fmt.Errorf("qdmp: failed to decode tag.search response: %w", err)
 	}
 	return &result, nil
+}
+
+// Follow follows a tag for the authorized user.
+func (g *TagGroup) Follow(ctx context.Context, qdmpCtx Context, body generated.TagFollowRequest) error {
+	if err := requireAccessToken(qdmpCtx, "tag.follow"); err != nil {
+		return err
+	}
+	if strings.TrimSpace(body.TagId) == "" {
+		return fmt.Errorf("qdmp: tag.follow tagId is required")
+	}
+	_, err := g.client.doRequest(ctx, requestParams{
+		method: http.MethodPost, path: "/tag/v1/follow", jsonBody: body,
+		authScheme: authSchemeStandard, accessToken: qdmpCtx.AccessToken,
+	})
+	return err
+}
+
+// Following returns the authorized user's followed tags.
+func (g *TagGroup) Following(ctx context.Context, qdmpCtx Context, params generated.TagFollowingParams) (*generated.TagFollowingPage, error) {
+	if err := requireAccessToken(qdmpCtx, "tag.following"); err != nil {
+		return nil, err
+	}
+	limit, err := parseFollowingPageValue("limit", params.Limit, 20)
+	if err != nil {
+		return nil, err
+	}
+	offset, err := parseFollowingPageValue("offset", params.Offset, 0)
+	if err != nil {
+		return nil, err
+	}
+	if limit < 1 || offset < 0 || offset > 1000 || limit > 1000-offset {
+		return nil, fmt.Errorf("qdmp: tag.following requires limit >= 1, offset >= 0, and limit + offset <= 1000")
+	}
+	query := url.Values{}
+	setIfNotNil(query, "limit", params.Limit)
+	setIfNotNil(query, "offset", params.Offset)
+	data, err := g.client.doRequest(ctx, requestParams{
+		method: http.MethodGet, path: "/tag/v1/following", query: query,
+		authScheme: authSchemeStandard, accessToken: qdmpCtx.AccessToken,
+	})
+	if err != nil {
+		return nil, err
+	}
+	var result generated.TagFollowingPage
+	if err := json.Unmarshal(data, &result); err != nil {
+		return nil, fmt.Errorf("qdmp: failed to decode tag.following response: %w", err)
+	}
+	return &result, nil
+}
+
+func parseFollowingPageValue(name string, value *string, defaultValue int64) (int64, error) {
+	if value == nil {
+		return defaultValue, nil
+	}
+	parsed, err := strconv.ParseInt(*value, 10, 64)
+	if err != nil {
+		return 0, fmt.Errorf("qdmp: tag.following %s must be an integer", name)
+	}
+	return parsed, nil
 }

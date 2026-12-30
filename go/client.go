@@ -85,6 +85,8 @@ type Client struct {
 	Comment *CommentGroup
 	WishSpu *WishSpuGroup
 	GenAI   *GenAIGroup
+	C2C     *C2CGroup
+	OCR     *OCRGroup
 }
 
 // NewClient constructs a qdmp SDK client from the given options.
@@ -152,6 +154,8 @@ func NewClient(opts ClientOptions) (*Client, error) {
 	c.Comment = &CommentGroup{client: c}
 	c.WishSpu = &WishSpuGroup{client: c}
 	c.GenAI = &GenAIGroup{client: c}
+	c.C2C = &C2CGroup{client: c}
+	c.OCR = &OCRGroup{client: c}
 	return c, nil
 }
 

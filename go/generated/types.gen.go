@@ -10,6 +10,21 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Defines values for C2cPriceSuccessCode1.
+const (
+	C2cPriceSuccessCode1N0 C2cPriceSuccessCode1 = "0"
+)
+
+// Valid indicates whether the value is a known member of the C2cPriceSuccessCode1 enum.
+func (e C2cPriceSuccessCode1) Valid() bool {
+	switch e {
+	case C2cPriceSuccessCode1N0:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AuthTokenJSONBodyGrantType.
 const (
 	AUTHORIZATIONCODE AuthTokenJSONBodyGrantType = "AUTHORIZATION_CODE"
@@ -22,6 +37,36 @@ func (e AuthTokenJSONBodyGrantType) Valid() bool {
 	case AUTHORIZATIONCODE:
 		return true
 	case CLIENTCREDENTIALS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for C2cGamePriceLine200JSONResponseBody0Code1.
+const (
+	C2cGamePriceLine200JSONResponseBody0Code1N0 C2cGamePriceLine200JSONResponseBody0Code1 = "0"
+)
+
+// Valid indicates whether the value is a known member of the C2cGamePriceLine200JSONResponseBody0Code1 enum.
+func (e C2cGamePriceLine200JSONResponseBody0Code1) Valid() bool {
+	switch e {
+	case C2cGamePriceLine200JSONResponseBody0Code1N0:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for C2cGamePriceModule200JSONResponseBody0Code1.
+const (
+	C2cGamePriceModule200JSONResponseBody0Code1N0 C2cGamePriceModule200JSONResponseBody0Code1 = "0"
+)
+
+// Valid indicates whether the value is a known member of the C2cGamePriceModule200JSONResponseBody0Code1 enum.
+func (e C2cGamePriceModule200JSONResponseBody0Code1) Valid() bool {
+	switch e {
+	case C2cGamePriceModule200JSONResponseBody0Code1N0:
 		return true
 	default:
 		return false
@@ -46,6 +91,24 @@ func (e GenaiDetail200JSONResponseBodyDataStatus) Valid() bool {
 	case PENDING:
 		return true
 	case RUNNING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for IslandJoinedParamsOrderBy.
+const (
+	JOINTIME     IslandJoinedParamsOrderBy = "JOIN_TIME"
+	LASTPOSTTIME IslandJoinedParamsOrderBy = "LAST_POST_TIME"
+)
+
+// Valid indicates whether the value is a known member of the IslandJoinedParamsOrderBy enum.
+func (e IslandJoinedParamsOrderBy) Valid() bool {
+	switch e {
+	case JOINTIME:
+		return true
+	case LASTPOSTTIME:
 		return true
 	default:
 		return false
@@ -103,6 +166,100 @@ type BusinessEnvelopeBaseCode1 = string
 // BusinessEnvelopeBase_Code 业务状态码，0/"0" 通常表示成功，非零/非"0"表示业务错误。取值不是封闭枚举，已知码见顶层 x-error-codes。
 type BusinessEnvelopeBase_Code struct {
 	union json.RawMessage
+}
+
+// C2cGamePriceLineData defines model for C2cGamePriceLineData.
+type C2cGamePriceLineData struct {
+	AvailableBucketLengths []string        `json:"availableBucketLengths"`
+	Prices                 []C2cPricePoint `json:"prices"`
+	SpuInfo                C2cSpuInfo      `json:"spuInfo"`
+}
+
+// C2cGamePriceLineRequest defines model for C2cGamePriceLineRequest.
+type C2cGamePriceLineRequest struct {
+	BucketLength *string   `json:"bucketLength,omitempty"`
+	Id           string    `json:"id"`
+	SpecIDs      *[]string `json:"specIDs,omitempty"`
+}
+
+// C2cGamePriceModuleData defines model for C2cGamePriceModuleData.
+type C2cGamePriceModuleData struct {
+	PriceSummaryList []C2cPriceSummary `json:"priceSummaryList"`
+}
+
+// C2cGamePriceModuleRequest defines model for C2cGamePriceModuleRequest.
+type C2cGamePriceModuleRequest struct {
+	Id      string    `json:"id"`
+	SpecIDs *[]string `json:"specIDs,omitempty"`
+}
+
+// C2cPingData defines model for C2cPingData.
+type C2cPingData struct {
+	Message string `json:"message"`
+}
+
+// C2cPriceFailure defines model for C2cPriceFailure.
+type C2cPriceFailure struct {
+	Code interface{}             `json:"code"`
+	Data *map[string]interface{} `json:"data,omitempty"`
+
+	// Message 人类可读的提示信息
+	Message string `json:"message"`
+
+	// RequestId 请求追踪 ID
+	RequestId *string `json:"requestId,omitempty"`
+}
+
+// C2cPricePoint defines model for C2cPricePoint.
+type C2cPricePoint struct {
+	BucketStr       string  `json:"bucketStr"`
+	BucketTimestamp string  `json:"bucketTimestamp"`
+	Price           float64 `json:"price"`
+	TradingVolume   float64 `json:"tradingVolume"`
+	Unit            string  `json:"unit"`
+}
+
+// C2cPriceSuccess defines model for C2cPriceSuccess.
+type C2cPriceSuccess struct {
+	Code C2cPriceSuccess_Code `json:"code"`
+
+	// Message 人类可读的提示信息
+	Message string `json:"message"`
+
+	// RequestId 请求追踪 ID
+	RequestId *string `json:"requestId,omitempty"`
+}
+
+// C2cPriceSuccessCode0 defines model for C2cPriceSuccess.Code.0.
+type C2cPriceSuccessCode0 = int
+
+// C2cPriceSuccessCode1 defines model for C2cPriceSuccess.Code.1.
+type C2cPriceSuccessCode1 string
+
+// C2cPriceSuccess_Code defines model for C2cPriceSuccess.Code.
+type C2cPriceSuccess_Code struct {
+	union json.RawMessage
+}
+
+// C2cPriceSummary defines model for C2cPriceSummary.
+type C2cPriceSummary struct {
+	Currency           string  `json:"currency"`
+	Price              float64 `json:"price"`
+	PriceIncreaseRatio float64 `json:"priceIncreaseRatio"`
+	PriceTitle         string  `json:"priceTitle"`
+	SellingCount       float64 `json:"sellingCount"`
+	SellingCountTitle  string  `json:"sellingCountTitle"`
+	TradeType          string  `json:"tradeType"`
+	Volume             float64 `json:"volume"`
+	VolumeTitle        string  `json:"volumeTitle"`
+}
+
+// C2cSpuInfo defines model for C2cSpuInfo.
+type C2cSpuInfo struct {
+	Cover        string `json:"cover"`
+	Id           string `json:"id"`
+	Name         string `json:"name"`
+	PublishPrice string `json:"publishPrice"`
 }
 
 // CommentCreateRequest 创建帖子评论。
@@ -222,6 +379,16 @@ type EmptyDataResponse_Code struct {
 	union json.RawMessage
 }
 
+// FollowingTag defines model for FollowingTag.
+type FollowingTag struct {
+	Id       string        `json:"id"`
+	Image    string        `json:"image"`
+	Island   IslandSummary `json:"island"`
+	Name     string        `json:"name"`
+	TypeId   string        `json:"typeId"`
+	TypeName string        `json:"typeName"`
+}
+
 // GatewayErrorEnvelope 第二种错误信封：网关层错误，不含 data / requestId 字段，与业务信封结构不同。code 是类 gRPC 状态码的小整数，实测见过 13("query parse error")、2("openid is required")。这两个具体码是网关层示例，不属于顶层 x-error-codes 清单（那份清单专指业务信封的已知错误码）。HTTP 状态码未逐条验证。
 type GatewayErrorEnvelope struct {
 	// Code 类 gRPC 状态码，实测见过 2、13
@@ -230,6 +397,26 @@ type GatewayErrorEnvelope struct {
 	// Details 错误详情，具体结构未完全验证
 	Details interface{} `json:"details,omitempty"`
 	Message string      `json:"message"`
+}
+
+// IslandJoinedStatus defines model for IslandJoinedStatus.
+type IslandJoinedStatus struct {
+	Joined bool `json:"joined"`
+}
+
+// IslandPage defines model for IslandPage.
+type IslandPage struct {
+	Items      []IslandSummary `json:"items"`
+	TotalCount string          `json:"totalCount"`
+}
+
+// IslandSummary defines model for IslandSummary.
+type IslandSummary struct {
+	Id        string `json:"id"`
+	Image     string `json:"image"`
+	JoinCount string `json:"joinCount"`
+	Joined    bool   `json:"joined"`
+	Name      string `json:"name"`
 }
 
 // MarkBatchAddRequest 批量添加标记。
@@ -262,6 +449,12 @@ type MarkBatchAddResponseCode1 = string
 // MarkBatchAddResponse_Code 业务状态码，0/"0" 通常表示成功，非零/非"0"表示业务错误。取值不是封闭枚举，已知码见顶层 x-error-codes。
 type MarkBatchAddResponse_Code struct {
 	union json.RawMessage
+}
+
+// OcrRecognizeRequest defines model for OcrRecognizeRequest.
+type OcrRecognizeRequest struct {
+	// ImageBase64 图片的纯 Base64 编码，去掉 data:image/...;base64, 前缀。
+	ImageBase64 string `json:"imageBase64"`
 }
 
 // PostCommentsResponse defines model for PostCommentsResponse.
@@ -313,6 +506,17 @@ type PostObjectResponseCode1 = string
 // PostObjectResponse_Code 业务状态码，0/"0" 通常表示成功，非零/非"0"表示业务错误。取值不是封闭枚举，已知码见顶层 x-error-codes。
 type PostObjectResponse_Code struct {
 	union json.RawMessage
+}
+
+// TagFollowRequest defines model for TagFollowRequest.
+type TagFollowRequest struct {
+	TagId string `json:"tagId"`
+}
+
+// TagFollowingPage defines model for TagFollowingPage.
+type TagFollowingPage struct {
+	Items      []FollowingTag `json:"items"`
+	TotalCount string         `json:"totalCount"`
 }
 
 // AccessTokenHeader defines model for AccessTokenHeader.
@@ -403,6 +607,100 @@ type AuthToken200JSONResponseBody_Code struct {
 	union json.RawMessage
 }
 
+// C2cGamePriceLineParams defines parameters for C2cGamePriceLine.
+type C2cGamePriceLineParams struct {
+	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
+	AccessToken AccessTokenHeader `json:"access-token"`
+
+	// XEchoQdmpVersion qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。
+	XEchoQdmpVersion QdmpVersionHeader `json:"x-echo-qdmp-version"`
+}
+
+// C2cGamePriceLine200JSONResponseBody0 defines parameters for C2cGamePriceLine.
+type C2cGamePriceLine200JSONResponseBody0 struct {
+	Code C2cGamePriceLine200JSONResponseBody_0_Code `json:"code"`
+	Data C2cGamePriceLineData                       `json:"data"`
+
+	// Message 人类可读的提示信息
+	Message string `json:"message"`
+
+	// RequestId 请求追踪 ID
+	RequestId *string `json:"requestId,omitempty"`
+}
+
+// C2cGamePriceLine200JSONResponseBody0Code0 defines parameters for C2cGamePriceLine.
+type C2cGamePriceLine200JSONResponseBody0Code0 = int
+
+// C2cGamePriceLine200JSONResponseBody0Code1 defines parameters for C2cGamePriceLine.
+type C2cGamePriceLine200JSONResponseBody0Code1 string
+
+// C2cGamePriceLine200JSONResponseBody_0_Code defines parameters for C2cGamePriceLine.
+type C2cGamePriceLine200JSONResponseBody_0_Code struct {
+	union json.RawMessage
+}
+
+// C2cGamePriceLine200JSONResponseBody defines parameters for C2cGamePriceLine.
+type C2cGamePriceLine200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// C2cGamePriceModuleParams defines parameters for C2cGamePriceModule.
+type C2cGamePriceModuleParams struct {
+	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
+	AccessToken AccessTokenHeader `json:"access-token"`
+
+	// XEchoQdmpVersion qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。
+	XEchoQdmpVersion QdmpVersionHeader `json:"x-echo-qdmp-version"`
+}
+
+// C2cGamePriceModule200JSONResponseBody0 defines parameters for C2cGamePriceModule.
+type C2cGamePriceModule200JSONResponseBody0 struct {
+	Code C2cGamePriceModule200JSONResponseBody_0_Code `json:"code"`
+	Data C2cGamePriceModuleData                       `json:"data"`
+
+	// Message 人类可读的提示信息
+	Message string `json:"message"`
+
+	// RequestId 请求追踪 ID
+	RequestId *string `json:"requestId,omitempty"`
+}
+
+// C2cGamePriceModule200JSONResponseBody0Code0 defines parameters for C2cGamePriceModule.
+type C2cGamePriceModule200JSONResponseBody0Code0 = int
+
+// C2cGamePriceModule200JSONResponseBody0Code1 defines parameters for C2cGamePriceModule.
+type C2cGamePriceModule200JSONResponseBody0Code1 string
+
+// C2cGamePriceModule200JSONResponseBody_0_Code defines parameters for C2cGamePriceModule.
+type C2cGamePriceModule200JSONResponseBody_0_Code struct {
+	union json.RawMessage
+}
+
+// C2cGamePriceModule200JSONResponseBody defines parameters for C2cGamePriceModule.
+type C2cGamePriceModule200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// C2cPingParams defines parameters for C2cPing.
+type C2cPingParams struct {
+	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
+	AccessToken AccessTokenHeader `json:"access-token"`
+
+	// XEchoQdmpVersion qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。
+	XEchoQdmpVersion QdmpVersionHeader `json:"x-echo-qdmp-version"`
+}
+
+// C2cPing200JSONResponseBodyCode0 defines parameters for C2cPing.
+type C2cPing200JSONResponseBodyCode0 = int
+
+// C2cPing200JSONResponseBodyCode1 defines parameters for C2cPing.
+type C2cPing200JSONResponseBodyCode1 = string
+
+// C2cPing200JSONResponseBody_Code defines parameters for C2cPing.
+type C2cPing200JSONResponseBody_Code struct {
+	union json.RawMessage
+}
+
 // CommentCreateParams defines parameters for CommentCreate.
 type CommentCreateParams struct {
 	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
@@ -426,7 +724,7 @@ type CommentRepliesParams struct {
 	// Limit 评论或回复列表每页数量，默认 10，最大 20。
 	Limit *Limit20Query `form:"limit,omitempty" json:"limit,omitempty"`
 
-	// Cursor 回复列表游标；首次请求省略，后续请求使用上一页响应返回的 cursor。
+	// Cursor 从帖子评论的首批回复继续加载时，传最后一条回复的 ID + 1；之后传上页返回的 cursor。hasMore 为 false 或 cursor 为 0 时停止。
 	Cursor *CursorQuery `form:"cursor,omitempty" json:"cursor,omitempty"`
 
 	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
@@ -580,6 +878,79 @@ type IslandDetail401JSONResponseBodyCode1 = string
 
 // IslandDetail401JSONResponseBody_Code defines parameters for IslandDetail.
 type IslandDetail401JSONResponseBody_Code struct {
+	union json.RawMessage
+}
+
+// IslandIsJoinedParams defines parameters for IslandIsJoined.
+type IslandIsJoinedParams struct {
+	IslandId string `form:"islandId" json:"islandId"`
+
+	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
+	AccessToken AccessTokenHeader `json:"access-token"`
+
+	// XEchoQdmpVersion qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。
+	XEchoQdmpVersion QdmpVersionHeader `json:"x-echo-qdmp-version"`
+}
+
+// IslandIsJoined200JSONResponseBodyCode0 defines parameters for IslandIsJoined.
+type IslandIsJoined200JSONResponseBodyCode0 = int
+
+// IslandIsJoined200JSONResponseBodyCode1 defines parameters for IslandIsJoined.
+type IslandIsJoined200JSONResponseBodyCode1 = string
+
+// IslandIsJoined200JSONResponseBody_Code defines parameters for IslandIsJoined.
+type IslandIsJoined200JSONResponseBody_Code struct {
+	union json.RawMessage
+}
+
+// IslandJoinedParams defines parameters for IslandJoined.
+type IslandJoinedParams struct {
+	Limit   *int                       `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset  *int                       `form:"offset,omitempty" json:"offset,omitempty"`
+	OrderBy *IslandJoinedParamsOrderBy `form:"orderBy,omitempty" json:"orderBy,omitempty"`
+
+	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
+	AccessToken AccessTokenHeader `json:"access-token"`
+
+	// XEchoQdmpVersion qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。
+	XEchoQdmpVersion QdmpVersionHeader `json:"x-echo-qdmp-version"`
+}
+
+// IslandJoinedParamsOrderBy defines parameters for IslandJoined.
+type IslandJoinedParamsOrderBy string
+
+// IslandJoined200JSONResponseBodyCode0 defines parameters for IslandJoined.
+type IslandJoined200JSONResponseBodyCode0 = int
+
+// IslandJoined200JSONResponseBodyCode1 defines parameters for IslandJoined.
+type IslandJoined200JSONResponseBodyCode1 = string
+
+// IslandJoined200JSONResponseBody_Code defines parameters for IslandJoined.
+type IslandJoined200JSONResponseBody_Code struct {
+	union json.RawMessage
+}
+
+// IslandSearchParams defines parameters for IslandSearch.
+type IslandSearchParams struct {
+	Keyword string `form:"keyword" json:"keyword"`
+	Limit   *int   `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset  *int   `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
+	AccessToken AccessTokenHeader `json:"access-token"`
+
+	// XEchoQdmpVersion qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。
+	XEchoQdmpVersion QdmpVersionHeader `json:"x-echo-qdmp-version"`
+}
+
+// IslandSearch200JSONResponseBodyCode0 defines parameters for IslandSearch.
+type IslandSearch200JSONResponseBodyCode0 = int
+
+// IslandSearch200JSONResponseBodyCode1 defines parameters for IslandSearch.
+type IslandSearch200JSONResponseBodyCode1 = string
+
+// IslandSearch200JSONResponseBody_Code defines parameters for IslandSearch.
+type IslandSearch200JSONResponseBody_Code struct {
 	union json.RawMessage
 }
 
@@ -749,6 +1120,26 @@ type MarkSearch401JSONResponseBodyCode1 = string
 
 // MarkSearch401JSONResponseBody_Code defines parameters for MarkSearch.
 type MarkSearch401JSONResponseBody_Code struct {
+	union json.RawMessage
+}
+
+// OcrRecognizeParams defines parameters for OcrRecognize.
+type OcrRecognizeParams struct {
+	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
+	AccessToken AccessTokenHeader `json:"access-token"`
+
+	// XEchoQdmpVersion qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。
+	XEchoQdmpVersion QdmpVersionHeader `json:"x-echo-qdmp-version"`
+}
+
+// OcrRecognize200JSONResponseBodyCode0 defines parameters for OcrRecognize.
+type OcrRecognize200JSONResponseBodyCode0 = int
+
+// OcrRecognize200JSONResponseBodyCode1 defines parameters for OcrRecognize.
+type OcrRecognize200JSONResponseBodyCode1 = string
+
+// OcrRecognize200JSONResponseBody_Code defines parameters for OcrRecognize.
+type OcrRecognize200JSONResponseBody_Code struct {
 	union json.RawMessage
 }
 
@@ -960,6 +1351,38 @@ type TagDetail401JSONResponseBodyCode1 = string
 
 // TagDetail401JSONResponseBody_Code defines parameters for TagDetail.
 type TagDetail401JSONResponseBody_Code struct {
+	union json.RawMessage
+}
+
+// TagFollowParams defines parameters for TagFollow.
+type TagFollowParams struct {
+	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
+	AccessToken AccessTokenHeader `json:"access-token"`
+
+	// XEchoQdmpVersion qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。
+	XEchoQdmpVersion QdmpVersionHeader `json:"x-echo-qdmp-version"`
+}
+
+// TagFollowingParams defines parameters for TagFollowing.
+type TagFollowingParams struct {
+	Limit  *string `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset *string `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// AccessToken 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。
+	AccessToken AccessTokenHeader `json:"access-token"`
+
+	// XEchoQdmpVersion qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。
+	XEchoQdmpVersion QdmpVersionHeader `json:"x-echo-qdmp-version"`
+}
+
+// TagFollowing200JSONResponseBodyCode0 defines parameters for TagFollowing.
+type TagFollowing200JSONResponseBodyCode0 = int
+
+// TagFollowing200JSONResponseBodyCode1 defines parameters for TagFollowing.
+type TagFollowing200JSONResponseBodyCode1 = string
+
+// TagFollowing200JSONResponseBody_Code defines parameters for TagFollowing.
+type TagFollowing200JSONResponseBody_Code struct {
 	union json.RawMessage
 }
 
@@ -1175,6 +1598,12 @@ type AuthRefreshJSONRequestBody AuthRefreshJSONBody
 // AuthTokenJSONRequestBody defines body for AuthToken for application/json ContentType.
 type AuthTokenJSONRequestBody AuthTokenJSONBody
 
+// C2cGamePriceLineJSONRequestBody defines body for C2cGamePriceLine for application/json ContentType.
+type C2cGamePriceLineJSONRequestBody = C2cGamePriceLineRequest
+
+// C2cGamePriceModuleJSONRequestBody defines body for C2cGamePriceModule for application/json ContentType.
+type C2cGamePriceModuleJSONRequestBody = C2cGamePriceModuleRequest
+
 // CommentCreateJSONRequestBody defines body for CommentCreate for application/json ContentType.
 type CommentCreateJSONRequestBody = CommentCreateRequest
 
@@ -1192,6 +1621,12 @@ type MarkAddJSONRequestBody MarkAddJSONBody
 
 // MarkBatchAddJSONRequestBody defines body for MarkBatchAdd for application/json ContentType.
 type MarkBatchAddJSONRequestBody = MarkBatchAddRequest
+
+// OcrRecognizeJSONRequestBody defines body for OcrRecognize for application/json ContentType.
+type OcrRecognizeJSONRequestBody = OcrRecognizeRequest
+
+// TagFollowJSONRequestBody defines body for TagFollow for application/json ContentType.
+type TagFollowJSONRequestBody = TagFollowRequest
 
 // WishAddJSONRequestBody defines body for WishAdd for application/json ContentType.
 type WishAddJSONRequestBody WishAddJSONBody
@@ -1498,6 +1933,68 @@ func (t BusinessEnvelopeBase_Code) MarshalJSON() ([]byte, error) {
 }
 
 func (t *BusinessEnvelopeBase_Code) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsC2cPriceSuccessCode0 returns the union data inside the C2cPriceSuccess_Code as a C2cPriceSuccessCode0
+func (t C2cPriceSuccess_Code) AsC2cPriceSuccessCode0() (C2cPriceSuccessCode0, error) {
+	var body C2cPriceSuccessCode0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cPriceSuccessCode0 overwrites any union data inside the C2cPriceSuccess_Code as the provided C2cPriceSuccessCode0
+func (t *C2cPriceSuccess_Code) FromC2cPriceSuccessCode0(v C2cPriceSuccessCode0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cPriceSuccessCode0 performs a merge with any union data inside the C2cPriceSuccess_Code, using the provided C2cPriceSuccessCode0
+func (t *C2cPriceSuccess_Code) MergeC2cPriceSuccessCode0(v C2cPriceSuccessCode0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsC2cPriceSuccessCode1 returns the union data inside the C2cPriceSuccess_Code as a C2cPriceSuccessCode1
+func (t C2cPriceSuccess_Code) AsC2cPriceSuccessCode1() (C2cPriceSuccessCode1, error) {
+	var body C2cPriceSuccessCode1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cPriceSuccessCode1 overwrites any union data inside the C2cPriceSuccess_Code as the provided C2cPriceSuccessCode1
+func (t *C2cPriceSuccess_Code) FromC2cPriceSuccessCode1(v C2cPriceSuccessCode1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cPriceSuccessCode1 performs a merge with any union data inside the C2cPriceSuccess_Code, using the provided C2cPriceSuccessCode1
+func (t *C2cPriceSuccess_Code) MergeC2cPriceSuccessCode1(v C2cPriceSuccessCode1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t C2cPriceSuccess_Code) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *C2cPriceSuccess_Code) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -1998,6 +2495,316 @@ func (t *AuthToken200JSONResponseBody_Code) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsC2cGamePriceLine200JSONResponseBody0Code0 returns the union data inside the C2cGamePriceLine200JSONResponseBody_0_Code as a C2cGamePriceLine200JSONResponseBody0Code0
+func (t C2cGamePriceLine200JSONResponseBody_0_Code) AsC2cGamePriceLine200JSONResponseBody0Code0() (C2cGamePriceLine200JSONResponseBody0Code0, error) {
+	var body C2cGamePriceLine200JSONResponseBody0Code0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cGamePriceLine200JSONResponseBody0Code0 overwrites any union data inside the C2cGamePriceLine200JSONResponseBody_0_Code as the provided C2cGamePriceLine200JSONResponseBody0Code0
+func (t *C2cGamePriceLine200JSONResponseBody_0_Code) FromC2cGamePriceLine200JSONResponseBody0Code0(v C2cGamePriceLine200JSONResponseBody0Code0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cGamePriceLine200JSONResponseBody0Code0 performs a merge with any union data inside the C2cGamePriceLine200JSONResponseBody_0_Code, using the provided C2cGamePriceLine200JSONResponseBody0Code0
+func (t *C2cGamePriceLine200JSONResponseBody_0_Code) MergeC2cGamePriceLine200JSONResponseBody0Code0(v C2cGamePriceLine200JSONResponseBody0Code0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsC2cGamePriceLine200JSONResponseBody0Code1 returns the union data inside the C2cGamePriceLine200JSONResponseBody_0_Code as a C2cGamePriceLine200JSONResponseBody0Code1
+func (t C2cGamePriceLine200JSONResponseBody_0_Code) AsC2cGamePriceLine200JSONResponseBody0Code1() (C2cGamePriceLine200JSONResponseBody0Code1, error) {
+	var body C2cGamePriceLine200JSONResponseBody0Code1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cGamePriceLine200JSONResponseBody0Code1 overwrites any union data inside the C2cGamePriceLine200JSONResponseBody_0_Code as the provided C2cGamePriceLine200JSONResponseBody0Code1
+func (t *C2cGamePriceLine200JSONResponseBody_0_Code) FromC2cGamePriceLine200JSONResponseBody0Code1(v C2cGamePriceLine200JSONResponseBody0Code1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cGamePriceLine200JSONResponseBody0Code1 performs a merge with any union data inside the C2cGamePriceLine200JSONResponseBody_0_Code, using the provided C2cGamePriceLine200JSONResponseBody0Code1
+func (t *C2cGamePriceLine200JSONResponseBody_0_Code) MergeC2cGamePriceLine200JSONResponseBody0Code1(v C2cGamePriceLine200JSONResponseBody0Code1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t C2cGamePriceLine200JSONResponseBody_0_Code) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *C2cGamePriceLine200JSONResponseBody_0_Code) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsC2cGamePriceLine200JSONResponseBody0 returns the union data inside the C2cGamePriceLine200JSONResponseBody as a C2cGamePriceLine200JSONResponseBody0
+func (t C2cGamePriceLine200JSONResponseBody) AsC2cGamePriceLine200JSONResponseBody0() (C2cGamePriceLine200JSONResponseBody0, error) {
+	var body C2cGamePriceLine200JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cGamePriceLine200JSONResponseBody0 overwrites any union data inside the C2cGamePriceLine200JSONResponseBody as the provided C2cGamePriceLine200JSONResponseBody0
+func (t *C2cGamePriceLine200JSONResponseBody) FromC2cGamePriceLine200JSONResponseBody0(v C2cGamePriceLine200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cGamePriceLine200JSONResponseBody0 performs a merge with any union data inside the C2cGamePriceLine200JSONResponseBody, using the provided C2cGamePriceLine200JSONResponseBody0
+func (t *C2cGamePriceLine200JSONResponseBody) MergeC2cGamePriceLine200JSONResponseBody0(v C2cGamePriceLine200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsC2cPriceFailure returns the union data inside the C2cGamePriceLine200JSONResponseBody as a C2cPriceFailure
+func (t C2cGamePriceLine200JSONResponseBody) AsC2cPriceFailure() (C2cPriceFailure, error) {
+	var body C2cPriceFailure
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cPriceFailure overwrites any union data inside the C2cGamePriceLine200JSONResponseBody as the provided C2cPriceFailure
+func (t *C2cGamePriceLine200JSONResponseBody) FromC2cPriceFailure(v C2cPriceFailure) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cPriceFailure performs a merge with any union data inside the C2cGamePriceLine200JSONResponseBody, using the provided C2cPriceFailure
+func (t *C2cGamePriceLine200JSONResponseBody) MergeC2cPriceFailure(v C2cPriceFailure) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t C2cGamePriceLine200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *C2cGamePriceLine200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsC2cGamePriceModule200JSONResponseBody0Code0 returns the union data inside the C2cGamePriceModule200JSONResponseBody_0_Code as a C2cGamePriceModule200JSONResponseBody0Code0
+func (t C2cGamePriceModule200JSONResponseBody_0_Code) AsC2cGamePriceModule200JSONResponseBody0Code0() (C2cGamePriceModule200JSONResponseBody0Code0, error) {
+	var body C2cGamePriceModule200JSONResponseBody0Code0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cGamePriceModule200JSONResponseBody0Code0 overwrites any union data inside the C2cGamePriceModule200JSONResponseBody_0_Code as the provided C2cGamePriceModule200JSONResponseBody0Code0
+func (t *C2cGamePriceModule200JSONResponseBody_0_Code) FromC2cGamePriceModule200JSONResponseBody0Code0(v C2cGamePriceModule200JSONResponseBody0Code0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cGamePriceModule200JSONResponseBody0Code0 performs a merge with any union data inside the C2cGamePriceModule200JSONResponseBody_0_Code, using the provided C2cGamePriceModule200JSONResponseBody0Code0
+func (t *C2cGamePriceModule200JSONResponseBody_0_Code) MergeC2cGamePriceModule200JSONResponseBody0Code0(v C2cGamePriceModule200JSONResponseBody0Code0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsC2cGamePriceModule200JSONResponseBody0Code1 returns the union data inside the C2cGamePriceModule200JSONResponseBody_0_Code as a C2cGamePriceModule200JSONResponseBody0Code1
+func (t C2cGamePriceModule200JSONResponseBody_0_Code) AsC2cGamePriceModule200JSONResponseBody0Code1() (C2cGamePriceModule200JSONResponseBody0Code1, error) {
+	var body C2cGamePriceModule200JSONResponseBody0Code1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cGamePriceModule200JSONResponseBody0Code1 overwrites any union data inside the C2cGamePriceModule200JSONResponseBody_0_Code as the provided C2cGamePriceModule200JSONResponseBody0Code1
+func (t *C2cGamePriceModule200JSONResponseBody_0_Code) FromC2cGamePriceModule200JSONResponseBody0Code1(v C2cGamePriceModule200JSONResponseBody0Code1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cGamePriceModule200JSONResponseBody0Code1 performs a merge with any union data inside the C2cGamePriceModule200JSONResponseBody_0_Code, using the provided C2cGamePriceModule200JSONResponseBody0Code1
+func (t *C2cGamePriceModule200JSONResponseBody_0_Code) MergeC2cGamePriceModule200JSONResponseBody0Code1(v C2cGamePriceModule200JSONResponseBody0Code1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t C2cGamePriceModule200JSONResponseBody_0_Code) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *C2cGamePriceModule200JSONResponseBody_0_Code) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsC2cGamePriceModule200JSONResponseBody0 returns the union data inside the C2cGamePriceModule200JSONResponseBody as a C2cGamePriceModule200JSONResponseBody0
+func (t C2cGamePriceModule200JSONResponseBody) AsC2cGamePriceModule200JSONResponseBody0() (C2cGamePriceModule200JSONResponseBody0, error) {
+	var body C2cGamePriceModule200JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cGamePriceModule200JSONResponseBody0 overwrites any union data inside the C2cGamePriceModule200JSONResponseBody as the provided C2cGamePriceModule200JSONResponseBody0
+func (t *C2cGamePriceModule200JSONResponseBody) FromC2cGamePriceModule200JSONResponseBody0(v C2cGamePriceModule200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cGamePriceModule200JSONResponseBody0 performs a merge with any union data inside the C2cGamePriceModule200JSONResponseBody, using the provided C2cGamePriceModule200JSONResponseBody0
+func (t *C2cGamePriceModule200JSONResponseBody) MergeC2cGamePriceModule200JSONResponseBody0(v C2cGamePriceModule200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsC2cPriceFailure returns the union data inside the C2cGamePriceModule200JSONResponseBody as a C2cPriceFailure
+func (t C2cGamePriceModule200JSONResponseBody) AsC2cPriceFailure() (C2cPriceFailure, error) {
+	var body C2cPriceFailure
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cPriceFailure overwrites any union data inside the C2cGamePriceModule200JSONResponseBody as the provided C2cPriceFailure
+func (t *C2cGamePriceModule200JSONResponseBody) FromC2cPriceFailure(v C2cPriceFailure) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cPriceFailure performs a merge with any union data inside the C2cGamePriceModule200JSONResponseBody, using the provided C2cPriceFailure
+func (t *C2cGamePriceModule200JSONResponseBody) MergeC2cPriceFailure(v C2cPriceFailure) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t C2cGamePriceModule200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *C2cGamePriceModule200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsC2cPing200JSONResponseBodyCode0 returns the union data inside the C2cPing200JSONResponseBody_Code as a C2cPing200JSONResponseBodyCode0
+func (t C2cPing200JSONResponseBody_Code) AsC2cPing200JSONResponseBodyCode0() (C2cPing200JSONResponseBodyCode0, error) {
+	var body C2cPing200JSONResponseBodyCode0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cPing200JSONResponseBodyCode0 overwrites any union data inside the C2cPing200JSONResponseBody_Code as the provided C2cPing200JSONResponseBodyCode0
+func (t *C2cPing200JSONResponseBody_Code) FromC2cPing200JSONResponseBodyCode0(v C2cPing200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cPing200JSONResponseBodyCode0 performs a merge with any union data inside the C2cPing200JSONResponseBody_Code, using the provided C2cPing200JSONResponseBodyCode0
+func (t *C2cPing200JSONResponseBody_Code) MergeC2cPing200JSONResponseBodyCode0(v C2cPing200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsC2cPing200JSONResponseBodyCode1 returns the union data inside the C2cPing200JSONResponseBody_Code as a C2cPing200JSONResponseBodyCode1
+func (t C2cPing200JSONResponseBody_Code) AsC2cPing200JSONResponseBodyCode1() (C2cPing200JSONResponseBodyCode1, error) {
+	var body C2cPing200JSONResponseBodyCode1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromC2cPing200JSONResponseBodyCode1 overwrites any union data inside the C2cPing200JSONResponseBody_Code as the provided C2cPing200JSONResponseBodyCode1
+func (t *C2cPing200JSONResponseBody_Code) FromC2cPing200JSONResponseBodyCode1(v C2cPing200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeC2cPing200JSONResponseBodyCode1 performs a merge with any union data inside the C2cPing200JSONResponseBody_Code, using the provided C2cPing200JSONResponseBodyCode1
+func (t *C2cPing200JSONResponseBody_Code) MergeC2cPing200JSONResponseBodyCode1(v C2cPing200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t C2cPing200JSONResponseBody_Code) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *C2cPing200JSONResponseBody_Code) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsGenaiDetail200JSONResponseBodyCode0 returns the union data inside the GenaiDetail200JSONResponseBody_Code as a GenaiDetail200JSONResponseBodyCode0
 func (t GenaiDetail200JSONResponseBody_Code) AsGenaiDetail200JSONResponseBodyCode0() (GenaiDetail200JSONResponseBodyCode0, error) {
 	var body GenaiDetail200JSONResponseBodyCode0
@@ -2366,6 +3173,192 @@ func (t IslandDetail401JSONResponseBody_Code) MarshalJSON() ([]byte, error) {
 }
 
 func (t *IslandDetail401JSONResponseBody_Code) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsIslandIsJoined200JSONResponseBodyCode0 returns the union data inside the IslandIsJoined200JSONResponseBody_Code as a IslandIsJoined200JSONResponseBodyCode0
+func (t IslandIsJoined200JSONResponseBody_Code) AsIslandIsJoined200JSONResponseBodyCode0() (IslandIsJoined200JSONResponseBodyCode0, error) {
+	var body IslandIsJoined200JSONResponseBodyCode0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIslandIsJoined200JSONResponseBodyCode0 overwrites any union data inside the IslandIsJoined200JSONResponseBody_Code as the provided IslandIsJoined200JSONResponseBodyCode0
+func (t *IslandIsJoined200JSONResponseBody_Code) FromIslandIsJoined200JSONResponseBodyCode0(v IslandIsJoined200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeIslandIsJoined200JSONResponseBodyCode0 performs a merge with any union data inside the IslandIsJoined200JSONResponseBody_Code, using the provided IslandIsJoined200JSONResponseBodyCode0
+func (t *IslandIsJoined200JSONResponseBody_Code) MergeIslandIsJoined200JSONResponseBodyCode0(v IslandIsJoined200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIslandIsJoined200JSONResponseBodyCode1 returns the union data inside the IslandIsJoined200JSONResponseBody_Code as a IslandIsJoined200JSONResponseBodyCode1
+func (t IslandIsJoined200JSONResponseBody_Code) AsIslandIsJoined200JSONResponseBodyCode1() (IslandIsJoined200JSONResponseBodyCode1, error) {
+	var body IslandIsJoined200JSONResponseBodyCode1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIslandIsJoined200JSONResponseBodyCode1 overwrites any union data inside the IslandIsJoined200JSONResponseBody_Code as the provided IslandIsJoined200JSONResponseBodyCode1
+func (t *IslandIsJoined200JSONResponseBody_Code) FromIslandIsJoined200JSONResponseBodyCode1(v IslandIsJoined200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeIslandIsJoined200JSONResponseBodyCode1 performs a merge with any union data inside the IslandIsJoined200JSONResponseBody_Code, using the provided IslandIsJoined200JSONResponseBodyCode1
+func (t *IslandIsJoined200JSONResponseBody_Code) MergeIslandIsJoined200JSONResponseBodyCode1(v IslandIsJoined200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t IslandIsJoined200JSONResponseBody_Code) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *IslandIsJoined200JSONResponseBody_Code) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsIslandJoined200JSONResponseBodyCode0 returns the union data inside the IslandJoined200JSONResponseBody_Code as a IslandJoined200JSONResponseBodyCode0
+func (t IslandJoined200JSONResponseBody_Code) AsIslandJoined200JSONResponseBodyCode0() (IslandJoined200JSONResponseBodyCode0, error) {
+	var body IslandJoined200JSONResponseBodyCode0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIslandJoined200JSONResponseBodyCode0 overwrites any union data inside the IslandJoined200JSONResponseBody_Code as the provided IslandJoined200JSONResponseBodyCode0
+func (t *IslandJoined200JSONResponseBody_Code) FromIslandJoined200JSONResponseBodyCode0(v IslandJoined200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeIslandJoined200JSONResponseBodyCode0 performs a merge with any union data inside the IslandJoined200JSONResponseBody_Code, using the provided IslandJoined200JSONResponseBodyCode0
+func (t *IslandJoined200JSONResponseBody_Code) MergeIslandJoined200JSONResponseBodyCode0(v IslandJoined200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIslandJoined200JSONResponseBodyCode1 returns the union data inside the IslandJoined200JSONResponseBody_Code as a IslandJoined200JSONResponseBodyCode1
+func (t IslandJoined200JSONResponseBody_Code) AsIslandJoined200JSONResponseBodyCode1() (IslandJoined200JSONResponseBodyCode1, error) {
+	var body IslandJoined200JSONResponseBodyCode1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIslandJoined200JSONResponseBodyCode1 overwrites any union data inside the IslandJoined200JSONResponseBody_Code as the provided IslandJoined200JSONResponseBodyCode1
+func (t *IslandJoined200JSONResponseBody_Code) FromIslandJoined200JSONResponseBodyCode1(v IslandJoined200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeIslandJoined200JSONResponseBodyCode1 performs a merge with any union data inside the IslandJoined200JSONResponseBody_Code, using the provided IslandJoined200JSONResponseBodyCode1
+func (t *IslandJoined200JSONResponseBody_Code) MergeIslandJoined200JSONResponseBodyCode1(v IslandJoined200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t IslandJoined200JSONResponseBody_Code) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *IslandJoined200JSONResponseBody_Code) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsIslandSearch200JSONResponseBodyCode0 returns the union data inside the IslandSearch200JSONResponseBody_Code as a IslandSearch200JSONResponseBodyCode0
+func (t IslandSearch200JSONResponseBody_Code) AsIslandSearch200JSONResponseBodyCode0() (IslandSearch200JSONResponseBodyCode0, error) {
+	var body IslandSearch200JSONResponseBodyCode0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIslandSearch200JSONResponseBodyCode0 overwrites any union data inside the IslandSearch200JSONResponseBody_Code as the provided IslandSearch200JSONResponseBodyCode0
+func (t *IslandSearch200JSONResponseBody_Code) FromIslandSearch200JSONResponseBodyCode0(v IslandSearch200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeIslandSearch200JSONResponseBodyCode0 performs a merge with any union data inside the IslandSearch200JSONResponseBody_Code, using the provided IslandSearch200JSONResponseBodyCode0
+func (t *IslandSearch200JSONResponseBody_Code) MergeIslandSearch200JSONResponseBodyCode0(v IslandSearch200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsIslandSearch200JSONResponseBodyCode1 returns the union data inside the IslandSearch200JSONResponseBody_Code as a IslandSearch200JSONResponseBodyCode1
+func (t IslandSearch200JSONResponseBody_Code) AsIslandSearch200JSONResponseBodyCode1() (IslandSearch200JSONResponseBodyCode1, error) {
+	var body IslandSearch200JSONResponseBodyCode1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromIslandSearch200JSONResponseBodyCode1 overwrites any union data inside the IslandSearch200JSONResponseBody_Code as the provided IslandSearch200JSONResponseBodyCode1
+func (t *IslandSearch200JSONResponseBody_Code) FromIslandSearch200JSONResponseBodyCode1(v IslandSearch200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeIslandSearch200JSONResponseBodyCode1 performs a merge with any union data inside the IslandSearch200JSONResponseBody_Code, using the provided IslandSearch200JSONResponseBodyCode1
+func (t *IslandSearch200JSONResponseBody_Code) MergeIslandSearch200JSONResponseBodyCode1(v IslandSearch200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t IslandSearch200JSONResponseBody_Code) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *IslandSearch200JSONResponseBody_Code) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -2866,6 +3859,68 @@ func (t *MarkSearch401JSONResponseBody_Code) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsOcrRecognize200JSONResponseBodyCode0 returns the union data inside the OcrRecognize200JSONResponseBody_Code as a OcrRecognize200JSONResponseBodyCode0
+func (t OcrRecognize200JSONResponseBody_Code) AsOcrRecognize200JSONResponseBodyCode0() (OcrRecognize200JSONResponseBodyCode0, error) {
+	var body OcrRecognize200JSONResponseBodyCode0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOcrRecognize200JSONResponseBodyCode0 overwrites any union data inside the OcrRecognize200JSONResponseBody_Code as the provided OcrRecognize200JSONResponseBodyCode0
+func (t *OcrRecognize200JSONResponseBody_Code) FromOcrRecognize200JSONResponseBodyCode0(v OcrRecognize200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOcrRecognize200JSONResponseBodyCode0 performs a merge with any union data inside the OcrRecognize200JSONResponseBody_Code, using the provided OcrRecognize200JSONResponseBodyCode0
+func (t *OcrRecognize200JSONResponseBody_Code) MergeOcrRecognize200JSONResponseBodyCode0(v OcrRecognize200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOcrRecognize200JSONResponseBodyCode1 returns the union data inside the OcrRecognize200JSONResponseBody_Code as a OcrRecognize200JSONResponseBodyCode1
+func (t OcrRecognize200JSONResponseBody_Code) AsOcrRecognize200JSONResponseBodyCode1() (OcrRecognize200JSONResponseBodyCode1, error) {
+	var body OcrRecognize200JSONResponseBodyCode1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOcrRecognize200JSONResponseBodyCode1 overwrites any union data inside the OcrRecognize200JSONResponseBody_Code as the provided OcrRecognize200JSONResponseBodyCode1
+func (t *OcrRecognize200JSONResponseBody_Code) FromOcrRecognize200JSONResponseBodyCode1(v OcrRecognize200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOcrRecognize200JSONResponseBodyCode1 performs a merge with any union data inside the OcrRecognize200JSONResponseBody_Code, using the provided OcrRecognize200JSONResponseBodyCode1
+func (t *OcrRecognize200JSONResponseBody_Code) MergeOcrRecognize200JSONResponseBodyCode1(v OcrRecognize200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t OcrRecognize200JSONResponseBody_Code) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *OcrRecognize200JSONResponseBody_Code) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsSpuDetail200JSONResponseBodyCode0 returns the union data inside the SpuDetail200JSONResponseBody_Code as a SpuDetail200JSONResponseBodyCode0
 func (t SpuDetail200JSONResponseBody_Code) AsSpuDetail200JSONResponseBodyCode0() (SpuDetail200JSONResponseBodyCode0, error) {
 	var body SpuDetail200JSONResponseBodyCode0
@@ -3234,6 +4289,68 @@ func (t TagDetail401JSONResponseBody_Code) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TagDetail401JSONResponseBody_Code) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTagFollowing200JSONResponseBodyCode0 returns the union data inside the TagFollowing200JSONResponseBody_Code as a TagFollowing200JSONResponseBodyCode0
+func (t TagFollowing200JSONResponseBody_Code) AsTagFollowing200JSONResponseBodyCode0() (TagFollowing200JSONResponseBodyCode0, error) {
+	var body TagFollowing200JSONResponseBodyCode0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTagFollowing200JSONResponseBodyCode0 overwrites any union data inside the TagFollowing200JSONResponseBody_Code as the provided TagFollowing200JSONResponseBodyCode0
+func (t *TagFollowing200JSONResponseBody_Code) FromTagFollowing200JSONResponseBodyCode0(v TagFollowing200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTagFollowing200JSONResponseBodyCode0 performs a merge with any union data inside the TagFollowing200JSONResponseBody_Code, using the provided TagFollowing200JSONResponseBodyCode0
+func (t *TagFollowing200JSONResponseBody_Code) MergeTagFollowing200JSONResponseBodyCode0(v TagFollowing200JSONResponseBodyCode0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTagFollowing200JSONResponseBodyCode1 returns the union data inside the TagFollowing200JSONResponseBody_Code as a TagFollowing200JSONResponseBodyCode1
+func (t TagFollowing200JSONResponseBody_Code) AsTagFollowing200JSONResponseBodyCode1() (TagFollowing200JSONResponseBodyCode1, error) {
+	var body TagFollowing200JSONResponseBodyCode1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTagFollowing200JSONResponseBodyCode1 overwrites any union data inside the TagFollowing200JSONResponseBody_Code as the provided TagFollowing200JSONResponseBodyCode1
+func (t *TagFollowing200JSONResponseBody_Code) FromTagFollowing200JSONResponseBodyCode1(v TagFollowing200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTagFollowing200JSONResponseBodyCode1 performs a merge with any union data inside the TagFollowing200JSONResponseBody_Code, using the provided TagFollowing200JSONResponseBodyCode1
+func (t *TagFollowing200JSONResponseBody_Code) MergeTagFollowing200JSONResponseBodyCode1(v TagFollowing200JSONResponseBodyCode1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t TagFollowing200JSONResponseBody_Code) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *TagFollowing200JSONResponseBody_Code) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }

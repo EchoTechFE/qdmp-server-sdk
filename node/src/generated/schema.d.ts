@@ -4,6 +4,186 @@
  */
 
 export interface paths {
+    "/island/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 搜索岛
+         * @description 按关键词搜索岛，关键词最长 32 字符。
+         */
+        get: operations["islandSearch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/island/v1/isJoined": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 查询是否已加入岛
+         * @description 查询当前授权用户是否已加入指定岛。 使用用户授权令牌。
+         */
+        get: operations["islandIsJoined"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/island/v1/joined": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 获取已加入的岛
+         * @description 分页获取当前授权用户加入的岛，可按加入时间或最近发帖时间排序。 使用用户授权令牌。
+         */
+        get: operations["islandJoined"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tag/v1/follow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 关注标签
+         * @description 为当前授权用户关注指定标签。 使用用户授权令牌。
+         */
+        post: operations["tagFollow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/tag/v1/following": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 获取已关注的标签
+         * @description 分页获取当前授权用户已关注的标签，offset + limit 不超过 1000。 使用用户授权令牌。
+         */
+        get: operations["tagFollowing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/c2c-openapi/v1/gamePriceLine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 查询合作游戏 SPU 价格曲线
+         * @description 查询允许范围内的合作游戏 SPU 价格趋势，可按规格和时间粒度查询。 使用应用令牌。仅查询官网允许的合作游戏 SPU，调用前请核实类目和 IP。
+         */
+        post: operations["c2cGamePriceLine"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/c2c-openapi/v1/gamePriceModule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 查询合作游戏 SPU 价格模块
+         * @description 查询允许范围内的合作游戏 SPU 价格模块，按固定价、闪购价顺序返回有价格的模块。 使用应用令牌。仅查询官网允许的合作游戏 SPU，调用前请核实类目和 IP。
+         */
+        post: operations["c2cGamePriceModule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/c2c-openapi/v1/ping": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 检查 C2C 服务连通性
+         * @description 用于 C2C OpenAPI 服务连通性检查，无请求参数。
+         */
+        get: operations["c2cPing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ocr/v1/recognize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 图片文字识别
+         * @description 识别图片中的文字。请求体传入图片的纯 Base64 编码，识别结果位于响应的 data 字段。
+         */
+        post: operations["ocrRecognize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/v1/token": {
         parameters: {
             query?: never;
@@ -528,6 +708,96 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        IslandSummary: {
+            id: string;
+            name: string;
+            image: string;
+            joined: boolean;
+            joinCount: string;
+        };
+        IslandPage: {
+            items: components["schemas"]["IslandSummary"][];
+            totalCount: string;
+        };
+        IslandJoinedStatus: {
+            joined: boolean;
+        };
+        FollowingTag: {
+            id: string;
+            name: string;
+            image: string;
+            typeId: string;
+            typeName: string;
+            island: components["schemas"]["IslandSummary"];
+        };
+        TagFollowingPage: {
+            items: components["schemas"]["FollowingTag"][];
+            totalCount: string;
+        };
+        TagFollowRequest: {
+            tagId: string;
+        };
+        C2cGamePriceLineRequest: {
+            id: string;
+            bucketLength?: string;
+            specIDs?: string[];
+        };
+        C2cGamePriceModuleRequest: {
+            id: string;
+            specIDs?: string[];
+        };
+        C2cPricePoint: {
+            bucketTimestamp: string;
+            bucketStr: string;
+            /** Format: double */
+            price: number;
+            unit: string;
+            /** Format: double */
+            tradingVolume: number;
+        };
+        C2cSpuInfo: {
+            id: string;
+            name: string;
+            cover: string;
+            publishPrice: string;
+        };
+        C2cPriceSuccess: components["schemas"]["BusinessEnvelopeBase"] & {
+            code?: number | "0";
+        };
+        C2cPriceFailure: components["schemas"]["BusinessEnvelopeBase"] & {
+            code?: unknown;
+            data?: Record<string, never> | null;
+        };
+        C2cGamePriceLineData: {
+            prices: components["schemas"]["C2cPricePoint"][];
+            availableBucketLengths: string[];
+            spuInfo: components["schemas"]["C2cSpuInfo"];
+        };
+        C2cPriceSummary: {
+            priceTitle: string;
+            /** Format: double */
+            price: number;
+            /** Format: double */
+            priceIncreaseRatio: number;
+            volumeTitle: string;
+            /** Format: double */
+            volume: number;
+            sellingCountTitle: string;
+            /** Format: double */
+            sellingCount: number;
+            tradeType: string;
+            currency: string;
+        };
+        C2cGamePriceModuleData: {
+            priceSummaryList: components["schemas"]["C2cPriceSummary"][];
+        };
+        C2cPingData: {
+            message: string;
+        };
+        OcrRecognizeRequest: {
+            /** @description 图片的纯 Base64 编码，去掉 data:image/...;base64, 前缀。 */
+            imageBase64: string;
+        };
         /** @description 业务信封基础结构 {code, message, requestId, data}（data 由各 operation 的响应单独描述）。实测确认：code 字段类型不统一，见过数字(0/10008/20000等)也见过字符串("0")；且不保证 HTTP 200 即代表业务成功——例如 refreshToken 过期时是 HTTP 200 + code=10008，而 access-token 缺失/非法则是真实 HTTP 401 + code=10005。调用方必须显式检查 code 字段，不能只信任 HTTP 状态码。 */
         BusinessEnvelopeBase: {
             /** @description 业务状态码，0/"0" 通常表示成功，非零/非"0"表示业务错误。取值不是封闭枚举，已知码见顶层 x-error-codes。 */
@@ -915,7 +1185,7 @@ export interface components {
         Limit100Query: string;
         /** @description 评论或回复列表每页数量，默认 10，最大 20。 */
         Limit20Query: string;
-        /** @description 回复列表游标；首次请求省略，后续请求使用上一页响应返回的 cursor。 */
+        /** @description 从帖子评论的首批回复继续加载时，传最后一条回复的 ID + 1；之后传上页返回的 cursor。hasMore 为 false 或 cursor 为 0 时停止。 */
         CursorQuery: string;
     };
     requestBodies: never;
@@ -924,6 +1194,296 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    islandSearch: {
+        parameters: {
+            query: {
+                keyword: string;
+                limit?: number;
+                offset?: number;
+            };
+            header: {
+                /** @description 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。 */
+                "access-token": components["parameters"]["AccessTokenHeader"];
+                /** @description qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。 */
+                "x-echo-qdmp-version": components["parameters"]["QdmpVersionHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功响应 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessEnvelopeBase"] & {
+                        data: components["schemas"]["IslandPage"];
+                    };
+                };
+            };
+            401: components["responses"]["UnauthorizedResponse"];
+            default: components["responses"]["GatewayErrorResponse"];
+        };
+    };
+    islandIsJoined: {
+        parameters: {
+            query: {
+                islandId: string;
+            };
+            header: {
+                /** @description 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。 */
+                "access-token": components["parameters"]["AccessTokenHeader"];
+                /** @description qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。 */
+                "x-echo-qdmp-version": components["parameters"]["QdmpVersionHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功响应 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessEnvelopeBase"] & {
+                        data: components["schemas"]["IslandJoinedStatus"];
+                    };
+                };
+            };
+            401: components["responses"]["UnauthorizedResponse"];
+            default: components["responses"]["GatewayErrorResponse"];
+        };
+    };
+    islandJoined: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+                orderBy?: "JOIN_TIME" | "LAST_POST_TIME";
+            };
+            header: {
+                /** @description 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。 */
+                "access-token": components["parameters"]["AccessTokenHeader"];
+                /** @description qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。 */
+                "x-echo-qdmp-version": components["parameters"]["QdmpVersionHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功响应 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessEnvelopeBase"] & {
+                        data: components["schemas"]["IslandPage"];
+                    };
+                };
+            };
+            401: components["responses"]["UnauthorizedResponse"];
+            default: components["responses"]["GatewayErrorResponse"];
+        };
+    };
+    tagFollow: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。 */
+                "access-token": components["parameters"]["AccessTokenHeader"];
+                /** @description qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。 */
+                "x-echo-qdmp-version": components["parameters"]["QdmpVersionHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TagFollowRequest"];
+            };
+        };
+        responses: {
+            /** @description 关注成功，响应不包含 data。 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessEnvelopeBase"];
+                };
+            };
+            401: components["responses"]["UnauthorizedResponse"];
+            default: components["responses"]["GatewayErrorResponse"];
+        };
+    };
+    tagFollowing: {
+        parameters: {
+            query?: {
+                limit?: string;
+                offset?: string;
+            };
+            header: {
+                /** @description 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。 */
+                "access-token": components["parameters"]["AccessTokenHeader"];
+                /** @description qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。 */
+                "x-echo-qdmp-version": components["parameters"]["QdmpVersionHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功响应 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessEnvelopeBase"] & {
+                        data: components["schemas"]["TagFollowingPage"];
+                    };
+                };
+            };
+            401: components["responses"]["UnauthorizedResponse"];
+            default: components["responses"]["GatewayErrorResponse"];
+        };
+    };
+    c2cGamePriceLine: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。 */
+                "access-token": components["parameters"]["AccessTokenHeader"];
+                /** @description qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。 */
+                "x-echo-qdmp-version": components["parameters"]["QdmpVersionHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["C2cGamePriceLineRequest"];
+            };
+        };
+        responses: {
+            /** @description 业务成功时返回价格数据，业务失败时 data 为空。 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": (components["schemas"]["C2cPriceSuccess"] & {
+                        data: components["schemas"]["C2cGamePriceLineData"];
+                    }) | components["schemas"]["C2cPriceFailure"];
+                };
+            };
+            401: components["responses"]["UnauthorizedResponse"];
+            default: components["responses"]["GatewayErrorResponse"];
+        };
+    };
+    c2cGamePriceModule: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。 */
+                "access-token": components["parameters"]["AccessTokenHeader"];
+                /** @description qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。 */
+                "x-echo-qdmp-version": components["parameters"]["QdmpVersionHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["C2cGamePriceModuleRequest"];
+            };
+        };
+        responses: {
+            /** @description 业务成功时返回价格数据，业务失败时 data 为空。 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": (components["schemas"]["C2cPriceSuccess"] & {
+                        data: components["schemas"]["C2cGamePriceModuleData"];
+                    }) | components["schemas"]["C2cPriceFailure"];
+                };
+            };
+            401: components["responses"]["UnauthorizedResponse"];
+            default: components["responses"]["GatewayErrorResponse"];
+        };
+    };
+    c2cPing: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。 */
+                "access-token": components["parameters"]["AccessTokenHeader"];
+                /** @description qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。 */
+                "x-echo-qdmp-version": components["parameters"]["QdmpVersionHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功响应 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessEnvelopeBase"] & {
+                        data: components["schemas"]["C2cPingData"];
+                    };
+                };
+            };
+            401: components["responses"]["UnauthorizedResponse"];
+            default: components["responses"]["GatewayErrorResponse"];
+        };
+    };
+    ocrRecognize: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 用户授权凭证或应用凭证的访问令牌，通过 /auth/v1/token 获取。standard 鉴权方案下必须携带；SDK 层面只要求“传了某个凭证”，不区分是 CLIENT_CREDENTIALS 换的应用凭证还是 AUTHORIZATION_CODE 换的用户授权凭证——见该 operation 上的 x-qdmp-token-required。 */
+                "access-token": components["parameters"]["AccessTokenHeader"];
+                /** @description qdmp 协议版本标识，可由 SDK 配置项覆盖，默认值 "1.0"。仅 standard 鉴权方案需要。 */
+                "x-echo-qdmp-version": components["parameters"]["QdmpVersionHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OcrRecognizeRequest"];
+            };
+        };
+        responses: {
+            /** @description 成功响应 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessEnvelopeBase"] & {
+                        data: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["UnauthorizedResponse"];
+            default: components["responses"]["GatewayErrorResponse"];
+        };
+    };
     authToken: {
         parameters: {
             query?: never;
@@ -2648,7 +3208,7 @@ export interface operations {
             query?: {
                 /** @description 评论或回复列表每页数量，默认 10，最大 20。 */
                 limit?: components["parameters"]["Limit20Query"];
-                /** @description 回复列表游标；首次请求省略，后续请求使用上一页响应返回的 cursor。 */
+                /** @description 从帖子评论的首批回复继续加载时，传最后一条回复的 ID + 1；之后传上页返回的 cursor。hasMore 为 false 或 cursor 为 0 时停止。 */
                 cursor?: components["parameters"]["CursorQuery"];
             };
             header: {
