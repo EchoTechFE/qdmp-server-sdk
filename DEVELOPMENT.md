@@ -82,8 +82,8 @@ cd go && go test ./...
 
 发版流程：改对应版本号文件、合并到 main，再打 tag push 上去，CI 校验一致后自动发布。
 
-发布前置条件（尚未配置）：
+发布前置条件
 
-- **Node.js**：仓库 secret `NPM_TOKEN`；包名是 scoped 包 `@qdmp/qdmp-server-sdk`，`@qdmp` 这个 npm org 目前还不存在（已查 `registry.npmjs.org` 确认未注册），发布前需要先创建并让 token 归属的账号拥有该 org 的发布权限。
+- **Node.js** 在 [npm 包设置](https://www.npmjs.com/package/@qdmp/qdmp-server-sdk/access) 中添加 GitHub Actions Trusted Publisher。组织填 `EchoTechFE`，仓库填 `qdmp-server-sdk`，工作流文件填 `publish-node.yml`，Environment 留空。允许 `npm publish`。GitHub Actions 通过 OIDC 授权，npm 自动生成发布证明。
+- **重试 Node.js 发布** 先确认目标版本尚未发布，再从 GitHub Actions 的 Publish Node 页面选择 Run workflow，分支选 `main`，输入已有标签（如 `node/v0.5.0`）。工作流会检查标签对应的提交是否已合入 `main`，再从该标签构建和发布。
 - **Java**：仓库 secrets `MAVEN_CENTRAL_USERNAME`/`MAVEN_CENTRAL_PASSWORD`/`GPG_SIGNING_KEY`/`GPG_SIGNING_PASSWORD`；且需要在 Central Portal 手动 Add Namespace 验证 `io.github.echotechfe`（组织命名空间不能走 GitHub OAuth 自动验证）。
-- **push 到 GitHub**：远程 `origin` 已配置但尚未推送。

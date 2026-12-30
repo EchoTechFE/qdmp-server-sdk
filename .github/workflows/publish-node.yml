@@ -1,20 +1,16 @@
 name: Publish Node
 
-# Triggered by pushing a tag matching node/vX.Y.Z. Needs a repo secret
-# NPM_TOKEN (an npm automation token with publish rights on the @qdmp org)
-# before this can actually publish. Publishes with --provenance (needs the
-# id-token: write permission below) so the published package is signed with
-# a verifiable attestation tying it back to this exact workflow run.
-# See DEVELOPMENT.md's "发布与版本管理" section.
-#
-# Release flow: bump the "version" field in node/package.json in a normal
-# commit on main, then `git tag node/vX.Y.Z && git push origin node/vX.Y.Z`.
-# This workflow fails closed if the tag version doesn't match package.json.
-
 on:
   push:
     tags:
       - "node/v*.*.*"
+
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "已有发布标签，例如 node/v0.5.0"
+        required: true
+        type: string
 
 defaults:
   run:
@@ -23,26 +19,43 @@ defaults:
 jobs:
   publish:
     name: verify, test, npm publish
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
         with:
-          node-version: "22"
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select release tag
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^node/v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a tag in the form node/vX.Y.Z"
+            exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            git merge-base --is-ancestor "refs/tags/$RELEASE_TAG" HEAD
+            git switch --detach "refs/tags/$RELEASE_TAG"
+          fi
+          echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
-          cache: npm
-          cache-dependency-path: node/package-lock.json
+          package-manager-cache: false
 
       - name: verify tag matches package.json version
         run: |
-          tag_version="${GITHUB_REF_NAME#node/v}"
+          tag_version="${RELEASE_TAG#node/v}"
           pkg_version="$(node -p "require('./package.json').version")"
           if [ "$tag_version" != "$pkg_version" ]; then
-            echo "::error::tag ${GITHUB_REF_NAME} does not match package.json version $pkg_version"
+            echo "::error::tag ${RELEASE_TAG} does not match package.json version $pkg_version"
             exit 1
           fi
 
@@ -53,6 +66,4 @@ jobs:
       - run: npm run build
 
       - name: npm publish
-        run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
