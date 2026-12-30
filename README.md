@@ -160,9 +160,40 @@ const credential = await qdmp.auth.getAppAccessToken()
 | --- | --- |
 | `auth.*` | 不需要额外凭证，调用时使用 appId、appSecret 或 refresh token |
 | `user.me`、`mark.*`、`wishspu.*`、`post.*`、`comment.*` | 必须传用户授权凭证；缺少凭证时不会发出请求 |
-| `island.*`、`spu.*`、`tag.*`、`genai.*` | 显式传入 access token；应用凭证可用 |
+| `island.isJoined`、`island.joined`、`tag.follow`、`tag.following` | 使用用户授权凭证 |
+| `island.detail`、`island.search`、`spu.*`、`tag.detail`、`tag.search`、`genai.*` | 显式传入 access token，应用凭证可用 |
+| `c2c.gamePriceLine`、`c2c.gamePriceModule` | 使用应用凭证，查询前核实 [合作游戏 SPU 范围](https://open.qiandao.com/docs/api/c2c-game-price-line) |
+| `c2c.ping`、`ocr.recognize` | 显式传入 access token |
 
-接口是否成功以响应体的 `code === '0'` 为准，不只看 HTTP 状态码。
+SDK 在 HTTP 状态为 2xx 且业务码为数字 `0` 或字符串 `"0"` 时才判定成功。认证失败时核对令牌和授权模式，权限或额度不足时检查应用的接口开通状态和调用额度。
+
+从帖子评论的首批回复[继续加载](https://open.qiandao.com/docs/api/comment-replies)时，首次传最后一条回复的 ID 加 1。Node.js 可以用 `(BigInt(lastReply.id) + 1n).toString()` 保留大整数精度。此后传上一页返回的 `cursor`，在 `hasMore` 为 false 或 `cursor` 为 0 时停止。
+
+## 岛屿、标签、游戏价格与 OCR
+
+以下示例使用 Node.js。Go 和 Java 也提供相同接口。岛屿分页默认每页 20 条，最多 50 条。已关注标签的 `offset` 和 `limit` 使用十进制字符串，两者合计最多 1000。
+
+```ts
+const user = {accessToken: credential.accessToken}
+const app = {accessToken: (await qdmp.auth.getAppAccessToken()).accessToken}
+
+const islands = await qdmp.island.search(app, {keyword: '手办'})
+const {joined} = await qdmp.island.isJoined(user, {islandId})
+const page = await qdmp.island.joined(user, {orderBy: 'LAST_POST_TIME'})
+await qdmp.tag.follow(user, {tagId})
+const tags = await qdmp.tag.following(user, {limit: '20', offset: '0'})
+const result = await qdmp.ocr.recognize(app, {imageBase64})
+```
+
+关注成功时没有 `data`。OCR 会去掉图片 Data URL 前缀，识别字段以服务端返回为准。
+
+查询价格前，调用方需确认 SPU 的 `typeId` 为 `1822163`，且 IP 在[官网列出的游戏范围](https://open.qiandao.com/docs/api/c2c-game-price-module)内。无法确认时跳过查询。SDK 校验 ID 格式，调用方负责核实商品归属。
+
+```ts
+const {message} = await qdmp.c2c.ping(app)
+const line = await qdmp.c2c.gamePriceLine(app, {id: spuId, specIDs})
+const module = await qdmp.c2c.gamePriceModule(app, {id: spuId, specIDs})
+```
 
 ## 错误处理
 

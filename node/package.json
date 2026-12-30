@@ -1,6 +1,6 @@
 {
   "name": "@qdmp/qdmp-server-sdk",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "千岛小程序开放平台 OpenAPI 官方 Node.js Server SDK",
   "license": "MIT",
   "repository": {
@@ -27,7 +27,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('src/generated/schema.d.ts', 'dist/generated/schema.d.ts')\" && tsc --noEmit --module NodeNext --target ES2022 dist/index.d.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "clean": "gts clean",
     "lint": "gts lint",
@@ -35,6 +35,9 @@
     "test": "node --import tsx --test \"test/**/*.test.ts\"",
     "test:coverage": "node --import tsx --test --experimental-test-coverage \"test/**/*.test.ts\"",
     "codegen": "openapi-typescript ../shared/openapi.yaml -o src/generated/schema.d.ts && node scripts/gen-route-meta.mjs"
+  },
+  "dependencies": {
+    "undici-types": "~6.21.0"
   },
   "devDependencies": {
     "@types/node": "^22.7.5",

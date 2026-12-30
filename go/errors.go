@@ -20,13 +20,11 @@ var ErrAccessTokenRequired = errors.New("qdmp: access token is required")
 // returned.
 var ErrInvalidAccessToken = errors.New("qdmp: access token contains a character that cannot be safely sent as an HTTP header value")
 
-// QdmpApiError represents a business-level failure reported by the qdmp
-// OpenAPI, as opposed to a transport-level failure (network error, etc).
+// QdmpApiError represents a failed OpenAPI response with a business envelope.
 //
-// This repository has confirmed by real traffic capture that HTTP status is
-// not authoritative: a refreshToken that has expired is HTTP 200 with
-// code=10008, while an invalid access-token is a genuine HTTP 401 with
-// code=10005. Callers must inspect Code, not just check for a non-nil error.
+// Success requires HTTP 2xx and a zero business code. An expired refreshToken
+// can return HTTP 200 with code=10008, while an invalid access-token returns HTTP 401 with
+// code=10005. Callers can inspect HTTPStatus and Code for the reason.
 //
 // Code is intentionally a string (not a closed enum/int): the qdmp API is
 // known to use non-numeric-looking business codes in one envelope shape and

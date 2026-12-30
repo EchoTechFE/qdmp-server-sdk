@@ -1,10 +1,12 @@
+import type {components} from './generated/schema.js';
+
 /**
- * Hand-authored request/response shapes for the 26 qdmp OpenAPI operations,
+ * Hand-authored request/response shapes for the qdmp OpenAPI operations,
  * mirroring shared/openapi.yaml (int64/uint64 fields are string on the
  * wire — see that file's field-level notes for the real-world evidence).
- * These are intentionally plain, narrow interfaces rather than derived from
- * src/generated/schema.d.ts: this SDK only generates types/DTOs from the
- * spec, it does not generate a full client, and the hand-written
+ * These are intentionally plain, narrow interfaces. The generated schema
+ * supplies shared API types, while this file keeps the public method
+ * parameter and result names stable. The hand-written
  * groups/*.ts call sites are the actual
  * source of truth for what shape each method returns to callers.
  */
@@ -75,6 +77,22 @@ export interface IslandDetailParams {
 export interface IslandDetailData {
   island?: IslandInfo;
 }
+
+export interface IslandSearchParams {
+  keyword: string;
+  limit?: number;
+  offset?: number;
+}
+export interface IslandIsJoinedParams {
+  islandId: string;
+}
+export interface IslandJoinedParams {
+  limit?: number;
+  offset?: number;
+  orderBy?: 'JOIN_TIME' | 'LAST_POST_TIME';
+}
+export type IslandJoinedStatus = components['schemas']['IslandJoinedStatus'];
+export type IslandPage = components['schemas']['IslandPage'];
 
 // ---- spu ----
 
@@ -161,6 +179,25 @@ export interface TagSearchData {
   items?: TagInfo[];
   totalCount?: string;
 }
+
+export type TagFollowParams = components['schemas']['TagFollowRequest'];
+export interface TagFollowingParams {
+  limit?: string;
+  offset?: string;
+}
+export type TagFollowingPage = components['schemas']['TagFollowingPage'];
+
+export type C2cGamePriceLineRequest =
+  components['schemas']['C2cGamePriceLineRequest'];
+export type C2cGamePriceLineData =
+  components['schemas']['C2cGamePriceLineData'];
+export type C2cGamePriceModuleRequest =
+  components['schemas']['C2cGamePriceModuleRequest'];
+export type C2cGamePriceModuleData =
+  components['schemas']['C2cGamePriceModuleData'];
+export type C2cPingData = components['schemas']['C2cPingData'];
+export type OcrRecognizeRequest = components['schemas']['OcrRecognizeRequest'];
+export type OcrRecognizeData = Record<string, unknown>;
 
 // ---- marks ----
 

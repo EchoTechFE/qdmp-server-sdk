@@ -1,9 +1,11 @@
-import type {Dispatcher} from 'undici';
+import type {Dispatcher} from 'undici-types';
 
 import {AuthModule} from './auth.js';
 import {QdmpValidationError} from './errors.js';
 import {GenaiGroup} from './groups/genai.js';
+import {C2cGroup} from './groups/c2c.js';
 import {IslandGroup} from './groups/island.js';
+import {OcrGroup} from './groups/ocr.js';
 import {MarkGroup} from './groups/mark.js';
 import {PostGroup} from './groups/post.js';
 import {CommentGroup} from './groups/comment.js';
@@ -93,6 +95,8 @@ export class QdmpClient {
   readonly auth: AuthModule;
   readonly user: UserGroup;
   readonly island: IslandGroup;
+  readonly c2c: C2cGroup;
+  readonly ocr: OcrGroup;
   readonly spu: SpuGroup;
   readonly tag: TagGroup;
   readonly mark: MarkGroup;
@@ -117,6 +121,8 @@ export class QdmpClient {
     const deps = {http, appId: options.appId, qdmpVersion};
     this.user = new UserGroup(deps);
     this.island = new IslandGroup(deps);
+    this.c2c = new C2cGroup(deps);
+    this.ocr = new OcrGroup(deps);
     this.spu = new SpuGroup(deps);
     this.tag = new TagGroup(deps);
     this.mark = new MarkGroup(deps);

@@ -2,8 +2,7 @@
  * Error types for qdmp-server-sdk.
  *
  * Design constraints:
- * - Success/failure is determined solely by `String(code) === '0'` in the
- *   response envelope, never by HTTP status: refreshToken expiry is a real
+ * - Success requires HTTP 2xx and a zero business code. Token expiry can be
  *   HTTP 200 + code=10008, while an invalid/revoked access-token is a real
  *   HTTP 401 + code=10005.
  * - `code` is an intentionally open `string | number` union, not a closed

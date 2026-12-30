@@ -5,14 +5,19 @@ import io.github.echotechfe.qdmp.QdmpContext;
 import io.github.echotechfe.qdmp.QdmpTransport;
 import io.github.echotechfe.qdmp.generated.RouteMeta;
 import io.github.echotechfe.qdmp.generated.TagDetail200ResponseAllOfData;
+import io.github.echotechfe.qdmp.generated.TagFollowRequest;
+import io.github.echotechfe.qdmp.generated.TagFollowingPage;
 import io.github.echotechfe.qdmp.generated.TagSearch200ResponseAllOfData;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** {@code tag} group: {@code GET /tag/v1/detail} and {@code GET /tag/v1/search}. */
+/** Tag detail, search, follow, and following endpoints. */
 public final class TagGroup {
 
   private static final RouteMeta.Entry DETAIL_ROUTE = RouteMeta.get("tagDetail");
   private static final RouteMeta.Entry SEARCH_ROUTE = RouteMeta.get("tagSearch");
+  private static final RouteMeta.Entry FOLLOW_ROUTE = RouteMeta.get("tagFollow");
+  private static final RouteMeta.Entry FOLLOWING_ROUTE = RouteMeta.get("tagFollowing");
 
   private final QdmpTransport transport;
 
@@ -50,5 +55,52 @@ public final class TagGroup {
         ctx,
         params.toQueryMap(),
         TagSearch200ResponseAllOfData.class);
+  }
+
+  /** Follows a tag for the current user. The successful response has no data field. */
+  public void follow(QdmpContext ctx, TagFollowRequest request) {
+    if (request == null || request.getTagId() == null || request.getTagId().isBlank()) {
+      throw new IllegalArgumentException("tagId must not be blank");
+    }
+    transport.post(
+        FOLLOW_ROUTE.getPath(),
+        AuthScheme.fromWireValue(FOLLOW_ROUTE.getAuthScheme()),
+        ctx,
+        request,
+        Object.class);
+  }
+
+  /** Lists tags followed by the current user. */
+  public TagFollowingPage following(QdmpContext ctx, String limit, String offset) {
+    validateFollowingPage(limit, offset);
+    Map<String, Object> query = new LinkedHashMap<>();
+    query.put("limit", limit);
+    query.put("offset", offset);
+    return transport.get(
+        FOLLOWING_ROUTE.getPath(),
+        AuthScheme.fromWireValue(FOLLOWING_ROUTE.getAuthScheme()),
+        ctx,
+        query,
+        TagFollowingPage.class);
+  }
+
+  private static void validateFollowingPage(String limit, String offset) {
+    int pageLimit = limit == null ? 20 : parseNonNegativeInteger("limit", limit);
+    int pageOffset = offset == null ? 0 : parseNonNegativeInteger("offset", offset);
+    if (pageLimit < 1 || (long) pageOffset + pageLimit > 1000) {
+      throw new IllegalArgumentException("offset + limit must be between 1 and 1000");
+    }
+  }
+
+  private static int parseNonNegativeInteger(String name, String value) {
+    try {
+      int parsed = Integer.parseInt(value);
+      if (parsed < 0) {
+        throw new IllegalArgumentException(name + " must be non-negative");
+      }
+      return parsed;
+    } catch (NumberFormatException e) {
+      throw new IllegalArgumentException(name + " must be a non-negative integer", e);
+    }
   }
 }

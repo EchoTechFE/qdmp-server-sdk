@@ -1,5 +1,4 @@
 import {requireAccessToken} from '../context.js';
-import {QdmpValidationError} from '../errors.js';
 import {getRouteMeta} from '../generated/route-meta.js';
 import type {
   CommentCreateParams,
@@ -12,7 +11,7 @@ import type {
   PostCommentsData,
   QdmpContext,
 } from '../types.js';
-import type {GroupDeps} from './base.js';
+import {type GroupDeps, validatePositiveId} from './base.js';
 export class CommentGroup {
   constructor(private readonly deps: GroupDeps) {}
   async create(
@@ -84,11 +83,5 @@ export class CommentGroup {
       accessToken,
       qdmpVersion: this.deps.qdmpVersion,
     });
-  }
-}
-
-function validatePositiveId(name: string, value: string): void {
-  if (!/^[1-9][0-9]*$/.test(value)) {
-    throw new QdmpValidationError(`${name} must be a positive integer ID`);
   }
 }

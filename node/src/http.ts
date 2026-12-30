@@ -6,10 +6,10 @@
  * of importing `fetch` from the `undici` package — one fewer runtime
  * dependency. Node's global fetch does honor an explicitly-passed
  * `dispatcher` option (verified against this project's exact Node/undici
- * versions); `undici` stays a devDependency purely for its `Dispatcher`
- * type and the test suite's `MockAgent`.
+ * versions). The public declarations use `undici-types` for `Dispatcher`.
+ * Tests use `undici` for `MockAgent`.
  */
-import type {Dispatcher} from 'undici';
+import type {Dispatcher} from 'undici-types';
 
 import {QdmpApiError, QdmpTransportError} from './errors.js';
 import type {QdmpAuthScheme, QdmpHttpMethod} from './generated/route-meta.js';
@@ -125,7 +125,7 @@ function buildHeaders(options: HttpRequestOptions): Record<string, string> {
  *   - gateway envelope:   {code, message, details}
  * and resolves with `data` on success, or throws QdmpApiError on failure.
  *
- * Success is decided ONLY by `String(code) === '0'` — never by httpStatus
+ * Success requires HTTP 2xx and `String(code) === '0'`
  * (refreshToken expiry is a real HTTP 200 + code=10008; an invalid
  * access-token is a real HTTP 401 + code=10005).
  */
@@ -162,7 +162,7 @@ function parseEnvelope<T>(payload: unknown, httpStatus: number): T {
   }
   const code = rawCode;
   const message = typeof body.message === 'string' ? body.message : '';
-  if (String(code) !== '0') {
+  if (httpStatus < 200 || httpStatus >= 300 || String(code) !== '0') {
     const requestId =
       typeof body.requestId === 'string' ? body.requestId : undefined;
     throw new QdmpApiError({code, message, requestId, httpStatus});

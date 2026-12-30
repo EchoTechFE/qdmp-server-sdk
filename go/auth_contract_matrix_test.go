@@ -135,6 +135,18 @@ func allBusinessOps() []businessOp {
 			_, err := c.Island.Detail(ctx, q, generated.IslandDetailParams{Id: "island-1"})
 			return err
 		}},
+		{"islandSearch", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
+			_, err := c.Island.Search(ctx, q, generated.IslandSearchParams{Keyword: "island"})
+			return err
+		}},
+		{"islandIsJoined", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
+			_, err := c.Island.IsJoined(ctx, q, generated.IslandIsJoinedParams{IslandId: "island-1"})
+			return err
+		}},
+		{"islandJoined", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
+			_, err := c.Island.Joined(ctx, q, generated.IslandJoinedParams{})
+			return err
+		}},
 		{"spuDetail", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
 			_, err := c.Spu.Detail(ctx, q, generated.SpuDetailParams{Id: "spu-1"})
 			return err
@@ -153,6 +165,13 @@ func allBusinessOps() []businessOp {
 			_, err := c.Tag.Search(ctx, q, generated.TagSearchParams{
 				Keyword: strptr("k"), Limit: strptr("20"), Offset: strptr("0"),
 			})
+			return err
+		}},
+		{"tagFollow", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
+			return c.Tag.Follow(ctx, q, generated.TagFollowRequest{TagId: "tag-1"})
+		}},
+		{"tagFollowing", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
+			_, err := c.Tag.Following(ctx, q, generated.TagFollowingParams{})
 			return err
 		}},
 		{"markAdd", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
@@ -224,6 +243,22 @@ func allBusinessOps() []businessOp {
 		}},
 		{"genaiDetail", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
 			_, err := c.GenAI.Detail(ctx, q, generated.GenaiDetailParams{Id: "task-1"})
+			return err
+		}},
+		{"c2cGamePriceLine", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
+			_, err := c.C2C.GamePriceLine(ctx, q, generated.C2cGamePriceLineRequest{Id: "123456"})
+			return err
+		}},
+		{"c2cGamePriceModule", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
+			_, err := c.C2C.GamePriceModule(ctx, q, generated.C2cGamePriceModuleRequest{Id: "123456"})
+			return err
+		}},
+		{"c2cPing", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
+			_, err := c.C2C.Ping(ctx, q)
+			return err
+		}},
+		{"ocrRecognize", func(c *qdmp.Client, ctx context.Context, q qdmp.Context) error {
+			_, err := c.OCR.Recognize(ctx, q, generated.OcrRecognizeRequest{ImageBase64: "YWJj"})
 			return err
 		}},
 	}

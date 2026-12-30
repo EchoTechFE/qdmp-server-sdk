@@ -72,7 +72,7 @@
     },
     {
       "name": "island",
-      "description": "岛屿：获取岛详情"
+      "description": "岛屿：详情、搜索和用户加入状态"
     },
     {
       "name": "spu",
@@ -80,7 +80,15 @@
     },
     {
       "name": "tag",
-      "description": "标签：查询标签分类"
+      "description": "标签：查询、搜索和关注"
+    },
+    {
+      "name": "c2c",
+      "description": "合作游戏价格和服务连通性"
+    },
+    {
+      "name": "ocr",
+      "description": "图片文字识别"
     },
     {
       "name": "marks",
@@ -104,6 +112,619 @@
     }
   ],
   "paths": {
+    "/island/v1/search": {
+      "get": {
+        "operationId": "islandSearch",
+        "summary": "搜索岛",
+        "description": "按关键词搜索岛，关键词最长 32 字符。",
+        "externalDocs": {
+          "url": "https://open.qiandao.com/docs/api/island-search"
+        },
+        "tags": [
+          "island"
+        ],
+        "x-qdmp-auth-scheme": "standard",
+        "x-qdmp-token-required": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AccessTokenHeader"
+          },
+          {
+            "$ref": "#/components/parameters/QdmpVersionHeader"
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BusinessEnvelopeBase"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/IslandPage"
+                        }
+                      },
+                      "required": [
+                        "data"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/GatewayErrorResponse"
+          }
+        }
+      }
+    },
+    "/island/v1/isJoined": {
+      "get": {
+        "operationId": "islandIsJoined",
+        "summary": "查询是否已加入岛",
+        "description": "查询当前授权用户是否已加入指定岛。 使用用户授权令牌。",
+        "externalDocs": {
+          "url": "https://open.qiandao.com/docs/api/island-is-joined"
+        },
+        "tags": [
+          "island"
+        ],
+        "x-qdmp-auth-scheme": "standard",
+        "x-qdmp-token-required": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AccessTokenHeader"
+          },
+          {
+            "$ref": "#/components/parameters/QdmpVersionHeader"
+          },
+          {
+            "name": "islandId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BusinessEnvelopeBase"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/IslandJoinedStatus"
+                        }
+                      },
+                      "required": [
+                        "data"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/GatewayErrorResponse"
+          }
+        }
+      }
+    },
+    "/island/v1/joined": {
+      "get": {
+        "operationId": "islandJoined",
+        "summary": "获取已加入的岛",
+        "description": "分页获取当前授权用户加入的岛，可按加入时间或最近发帖时间排序。 使用用户授权令牌。",
+        "externalDocs": {
+          "url": "https://open.qiandao.com/docs/api/island-joined"
+        },
+        "tags": [
+          "island"
+        ],
+        "x-qdmp-auth-scheme": "standard",
+        "x-qdmp-token-required": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AccessTokenHeader"
+          },
+          {
+            "$ref": "#/components/parameters/QdmpVersionHeader"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "JOIN_TIME",
+                "LAST_POST_TIME"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BusinessEnvelopeBase"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/IslandPage"
+                        }
+                      },
+                      "required": [
+                        "data"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/GatewayErrorResponse"
+          }
+        }
+      }
+    },
+    "/tag/v1/follow": {
+      "post": {
+        "operationId": "tagFollow",
+        "summary": "关注标签",
+        "description": "为当前授权用户关注指定标签。 使用用户授权令牌。",
+        "externalDocs": {
+          "url": "https://open.qiandao.com/docs/api/tag-follow"
+        },
+        "tags": [
+          "tag"
+        ],
+        "x-qdmp-auth-scheme": "standard",
+        "x-qdmp-token-required": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AccessTokenHeader"
+          },
+          {
+            "$ref": "#/components/parameters/QdmpVersionHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagFollowRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "关注成功，响应不包含 data。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessEnvelopeBase"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/GatewayErrorResponse"
+          }
+        }
+      }
+    },
+    "/tag/v1/following": {
+      "get": {
+        "operationId": "tagFollowing",
+        "summary": "获取已关注的标签",
+        "description": "分页获取当前授权用户已关注的标签，offset + limit 不超过 1000。 使用用户授权令牌。",
+        "externalDocs": {
+          "url": "https://open.qiandao.com/docs/api/tag-following"
+        },
+        "tags": [
+          "tag"
+        ],
+        "x-qdmp-auth-scheme": "standard",
+        "x-qdmp-token-required": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AccessTokenHeader"
+          },
+          {
+            "$ref": "#/components/parameters/QdmpVersionHeader"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BusinessEnvelopeBase"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/TagFollowingPage"
+                        }
+                      },
+                      "required": [
+                        "data"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/GatewayErrorResponse"
+          }
+        }
+      }
+    },
+    "/c2c-openapi/v1/gamePriceLine": {
+      "post": {
+        "operationId": "c2cGamePriceLine",
+        "summary": "查询合作游戏 SPU 价格曲线",
+        "description": "查询允许范围内的合作游戏 SPU 价格趋势，可按规格和时间粒度查询。 使用应用令牌。仅查询官网允许的合作游戏 SPU，调用前请核实类目和 IP。",
+        "externalDocs": {
+          "url": "https://open.qiandao.com/docs/api/c2c-game-price-line"
+        },
+        "tags": [
+          "c2c"
+        ],
+        "x-qdmp-auth-scheme": "standard",
+        "x-qdmp-token-required": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AccessTokenHeader"
+          },
+          {
+            "$ref": "#/components/parameters/QdmpVersionHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/C2cGamePriceLineRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "业务成功时返回价格数据，业务失败时 data 为空。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "allOf": [
+                        {"$ref": "#/components/schemas/C2cPriceSuccess"},
+                        {
+                          "type": "object",
+                          "properties": {
+                            "data": {"$ref": "#/components/schemas/C2cGamePriceLineData"}
+                          },
+                          "required": ["data"]
+                        }
+                      ]
+                    },
+                    {"$ref": "#/components/schemas/C2cPriceFailure"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/GatewayErrorResponse"
+          }
+        }
+      }
+    },
+    "/c2c-openapi/v1/gamePriceModule": {
+      "post": {
+        "operationId": "c2cGamePriceModule",
+        "summary": "查询合作游戏 SPU 价格模块",
+        "description": "查询允许范围内的合作游戏 SPU 价格模块，按固定价、闪购价顺序返回有价格的模块。 使用应用令牌。仅查询官网允许的合作游戏 SPU，调用前请核实类目和 IP。",
+        "externalDocs": {
+          "url": "https://open.qiandao.com/docs/api/c2c-game-price-module"
+        },
+        "tags": [
+          "c2c"
+        ],
+        "x-qdmp-auth-scheme": "standard",
+        "x-qdmp-token-required": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AccessTokenHeader"
+          },
+          {
+            "$ref": "#/components/parameters/QdmpVersionHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/C2cGamePriceModuleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "业务成功时返回价格数据，业务失败时 data 为空。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "allOf": [
+                        {"$ref": "#/components/schemas/C2cPriceSuccess"},
+                        {
+                          "type": "object",
+                          "properties": {
+                            "data": {"$ref": "#/components/schemas/C2cGamePriceModuleData"}
+                          },
+                          "required": ["data"]
+                        }
+                      ]
+                    },
+                    {"$ref": "#/components/schemas/C2cPriceFailure"}
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/GatewayErrorResponse"
+          }
+        }
+      }
+    },
+    "/c2c-openapi/v1/ping": {
+      "get": {
+        "operationId": "c2cPing",
+        "summary": "检查 C2C 服务连通性",
+        "description": "用于 C2C OpenAPI 服务连通性检查，无请求参数。",
+        "externalDocs": {
+          "url": "https://open.qiandao.com/docs/api/c2c-ping"
+        },
+        "tags": [
+          "c2c"
+        ],
+        "x-qdmp-auth-scheme": "standard",
+        "x-qdmp-token-required": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AccessTokenHeader"
+          },
+          {
+            "$ref": "#/components/parameters/QdmpVersionHeader"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BusinessEnvelopeBase"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/C2cPingData"
+                        }
+                      },
+                      "required": [
+                        "data"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/GatewayErrorResponse"
+          }
+        }
+      }
+    },
+    "/ocr/v1/recognize": {
+      "post": {
+        "operationId": "ocrRecognize",
+        "summary": "图片文字识别",
+        "description": "识别图片中的文字。请求体传入图片的纯 Base64 编码，识别结果位于响应的 data 字段。",
+        "externalDocs": {
+          "url": "https://open.qiandao.com/docs/api/ocr-recognize"
+        },
+        "tags": [
+          "ocr"
+        ],
+        "x-qdmp-auth-scheme": "standard",
+        "x-qdmp-token-required": true,
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AccessTokenHeader"
+          },
+          {
+            "$ref": "#/components/parameters/QdmpVersionHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OcrRecognizeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BusinessEnvelopeBase"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "required": [
+                        "data"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/GatewayErrorResponse"
+          }
+        }
+      }
+    },
     "/auth/v1/token": {
       "post": {
         "operationId": "authToken",
@@ -3879,13 +4500,361 @@
         "name": "cursor",
         "in": "query",
         "required": false,
-        "description": "回复列表游标；首次请求省略，后续请求使用上一页响应返回的 cursor。",
+        "description": "从帖子评论的首批回复继续加载时，传最后一条回复的 ID + 1；之后传上页返回的 cursor。hasMore 为 false 或 cursor 为 0 时停止。",
         "schema": {
           "type": "string"
         }
       }
     },
     "schemas": {
+      "IslandSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "joined": {
+            "type": "boolean"
+          },
+          "joinCount": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "image",
+          "joined",
+          "joinCount"
+        ]
+      },
+      "IslandPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IslandSummary"
+            }
+          },
+          "totalCount": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "totalCount"
+        ]
+      },
+      "IslandJoinedStatus": {
+        "type": "object",
+        "properties": {
+          "joined": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "joined"
+        ]
+      },
+      "FollowingTag": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "typeId": {
+            "type": "string"
+          },
+          "typeName": {
+            "type": "string"
+          },
+          "island": {
+            "$ref": "#/components/schemas/IslandSummary"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "image",
+          "typeId",
+          "typeName",
+          "island"
+        ]
+      },
+      "TagFollowingPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FollowingTag"
+            }
+          },
+          "totalCount": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "totalCount"
+        ]
+      },
+      "TagFollowRequest": {
+        "type": "object",
+        "properties": {
+          "tagId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "tagId"
+        ]
+      },
+      "C2cGamePriceLineRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "bucketLength": {
+            "type": "string"
+          },
+          "specIDs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "C2cGamePriceModuleRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "specIDs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "C2cPricePoint": {
+        "type": "object",
+        "properties": {
+          "bucketTimestamp": {
+            "type": "string"
+          },
+          "bucketStr": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "tradingVolume": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "required": [
+          "bucketTimestamp",
+          "bucketStr",
+          "price",
+          "unit",
+          "tradingVolume"
+        ]
+      },
+      "C2cSpuInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "cover": {
+            "type": "string"
+          },
+          "publishPrice": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "cover",
+          "publishPrice"
+        ]
+      },
+      "C2cPriceSuccess": {
+        "allOf": [
+          {"$ref": "#/components/schemas/BusinessEnvelopeBase"},
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "oneOf": [
+                  {"type": "integer", "minimum": 0, "maximum": 0},
+                  {"type": "string", "enum": ["0"]}
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "C2cPriceFailure": {
+        "allOf": [
+          {"$ref": "#/components/schemas/BusinessEnvelopeBase"},
+          {
+            "type": "object",
+            "properties": {
+              "code": {"not": {"enum": [0, "0"]}},
+              "data": {"type": "object", "nullable": true, "maxProperties": 0}
+            }
+          }
+        ]
+      },
+      "C2cGamePriceLineData": {
+        "type": "object",
+        "properties": {
+          "prices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/C2cPricePoint"
+            }
+          },
+          "availableBucketLengths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "spuInfo": {
+            "$ref": "#/components/schemas/C2cSpuInfo"
+          }
+        },
+        "required": [
+          "prices",
+          "availableBucketLengths",
+          "spuInfo"
+        ]
+      },
+      "C2cPriceSummary": {
+        "type": "object",
+        "properties": {
+          "priceTitle": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "priceIncreaseRatio": {
+            "type": "number",
+            "format": "double"
+          },
+          "volumeTitle": {
+            "type": "string"
+          },
+          "volume": {
+            "type": "number",
+            "format": "double"
+          },
+          "sellingCountTitle": {
+            "type": "string"
+          },
+          "sellingCount": {
+            "type": "number",
+            "format": "double"
+          },
+          "tradeType": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "priceTitle",
+          "price",
+          "priceIncreaseRatio",
+          "volumeTitle",
+          "volume",
+          "sellingCountTitle",
+          "sellingCount",
+          "tradeType",
+          "currency"
+        ]
+      },
+      "C2cGamePriceModuleData": {
+        "type": "object",
+        "properties": {
+          "priceSummaryList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/C2cPriceSummary"
+            }
+          }
+        },
+        "required": [
+          "priceSummaryList"
+        ]
+      },
+      "C2cPingData": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "OcrRecognizeRequest": {
+        "type": "object",
+        "properties": {
+          "imageBase64": {
+            "type": "string",
+            "minLength": 1,
+            "description": "图片的纯 Base64 编码，去掉 data:image/...;base64, 前缀。"
+          }
+        },
+        "required": [
+          "imageBase64"
+        ]
+      },
       "BusinessEnvelopeBase": {
         "type": "object",
         "description": "业务信封基础结构 {code, message, requestId, data}（data 由各 operation 的响应单独描述）。实测确认：code 字段类型不统一，见过数字(0/10008/20000等)也见过字符串(\"0\")；且不保证 HTTP 200 即代表业务成功——例如 refreshToken 过期时是 HTTP 200 + code=10008，而 access-token 缺失/非法则是真实 HTTP 401 + code=10005。调用方必须显式检查 code 字段，不能只信任 HTTP 状态码。",

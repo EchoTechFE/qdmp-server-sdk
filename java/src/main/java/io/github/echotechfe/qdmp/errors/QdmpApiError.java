@@ -1,11 +1,9 @@
 package io.github.echotechfe.qdmp.errors;
 
 /**
- * Thrown when a qdmp OpenAPI call reports a business-level failure. The SDK determines success
- * purely by inspecting the response body's {@code code} field ({@code String(code) == "0"}) and
- * never by trusting the HTTP status code alone -- a {@code refreshToken} expiry is reported as HTTP
- * 200 with {@code code:10008}, while a revoked access token is a real HTTP 401 with {@code
- * code:10005}. {@code code} is intentionally an open string, not a closed enum: the qdmp API is
+ * Thrown for an unsuccessful OpenAPI response. Success requires HTTP 2xx and a zero business code.
+ * An expired refresh token can return HTTP 200 with {@code code:10008}, while a revoked access
+ * token can return HTTP 401 with {@code code:10005}. The code is an open string because the API is
  * known to return codes outside the documented set (e.g. {@code 13}/{@code 2} from the gateway
  * layer, or {@code 20000} for "user not found").
  *

@@ -1,5 +1,68 @@
 [
   {
+    "operationId": "islandSearch",
+    "method": "GET",
+    "path": "/island/v1/search",
+    "authScheme": "standard",
+    "tokenRequired": true
+  },
+  {
+    "operationId": "islandIsJoined",
+    "method": "GET",
+    "path": "/island/v1/isJoined",
+    "authScheme": "standard",
+    "tokenRequired": true
+  },
+  {
+    "operationId": "islandJoined",
+    "method": "GET",
+    "path": "/island/v1/joined",
+    "authScheme": "standard",
+    "tokenRequired": true
+  },
+  {
+    "operationId": "tagFollow",
+    "method": "POST",
+    "path": "/tag/v1/follow",
+    "authScheme": "standard",
+    "tokenRequired": true
+  },
+  {
+    "operationId": "tagFollowing",
+    "method": "GET",
+    "path": "/tag/v1/following",
+    "authScheme": "standard",
+    "tokenRequired": true
+  },
+  {
+    "operationId": "c2cGamePriceLine",
+    "method": "POST",
+    "path": "/c2c-openapi/v1/gamePriceLine",
+    "authScheme": "standard",
+    "tokenRequired": true
+  },
+  {
+    "operationId": "c2cGamePriceModule",
+    "method": "POST",
+    "path": "/c2c-openapi/v1/gamePriceModule",
+    "authScheme": "standard",
+    "tokenRequired": true
+  },
+  {
+    "operationId": "c2cPing",
+    "method": "GET",
+    "path": "/c2c-openapi/v1/ping",
+    "authScheme": "standard",
+    "tokenRequired": true
+  },
+  {
+    "operationId": "ocrRecognize",
+    "method": "POST",
+    "path": "/ocr/v1/recognize",
+    "authScheme": "standard",
+    "tokenRequired": true
+  },
+  {
     "operationId": "authToken",
     "method": "POST",
     "path": "/auth/v1/token",

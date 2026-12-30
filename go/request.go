@@ -77,10 +77,8 @@ func normalizeCode(raw json.RawMessage) (string, error) {
 }
 
 // doRequest performs one HTTP call against the qdmp OpenAPI and returns the
-// raw `data` payload on success (code == "0"). On business failure it
-// returns a *QdmpApiError; HTTP status is never treated as authoritative —
-// only the normalized code field is, per the confirmed HTTP-200-can-still-
-// fail / HTTP-401-is-also-possible facts in this repository's design.
+// raw `data` payload on success (HTTP 2xx and code == "0"). A failed
+// response with a valid envelope returns a *QdmpApiError with both codes.
 func (c *Client) doRequest(ctx context.Context, p requestParams) (json.RawMessage, error) {
 	reqURL := strings.TrimRight(c.baseURL, "/") + p.path
 	if len(p.query) > 0 {
@@ -157,7 +155,7 @@ func (c *Client) doRequest(ctx context.Context, p requestParams) (json.RawMessag
 		return nil, err
 	}
 
-	if code != "0" {
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 || code != "0" {
 		return nil, &QdmpApiError{
 			// Sanitized here (not only in Error()) so a caller reading
 			// Code/Message/RequestID directly off the struct also never sees

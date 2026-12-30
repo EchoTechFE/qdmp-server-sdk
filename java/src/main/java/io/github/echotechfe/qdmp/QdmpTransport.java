@@ -30,8 +30,7 @@ import okio.BufferedSource;
  * shared/generated/route-meta.json}: attaching the right header pair for a given {@link
  * AuthScheme}, encoding query parameters / JSON bodies, and parsing the response. Response parsing
  * tolerates both real envelope shapes -- {@code {code, message, requestId, data}} and the gateway
- * {@code {code, message, details}} -- and treats {@code String(code) == "0"} as the only success
- * signal, never the HTTP status code.
+ * {@code {code, message, details}}. Success requires HTTP 2xx and a zero business code.
  *
  * <p>The {@link QdmpContext}-taking overloads are a convenience for the business groups: they read
  * the token off the context and send the request exactly once. The SDK never renews a credential on
@@ -258,7 +257,7 @@ public final class QdmpTransport {
       JsonNode root = bodyString.isEmpty() ? JSON.createObjectNode() : JSON.readTree(bodyString);
       JsonNode codeNode = root.get("code");
       String code = codeNode == null ? "" : codeNode.asText();
-      if (!"0".equals(code)) {
+      if (!response.isSuccessful() || !"0".equals(code)) {
         String message = root.hasNonNull("message") ? root.get("message").asText() : "";
         String requestId = root.hasNonNull("requestId") ? root.get("requestId").asText() : null;
         throw new QdmpApiError(code, message, requestId, response.code());
