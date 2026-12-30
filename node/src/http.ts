@@ -6,10 +6,10 @@
  * of importing `fetch` from the `undici` package — one fewer runtime
  * dependency. Node's global fetch does honor an explicitly-passed
  * `dispatcher` option (verified against this project's exact Node/undici
- * versions); `undici` stays a devDependency purely for its `Dispatcher`
- * type and the test suite's `MockAgent`.
+ * versions). The public declarations use `undici-types` for `Dispatcher`.
+ * Tests use `undici` for `MockAgent`.
  */
-import type {Dispatcher} from 'undici';
+import type {Dispatcher} from 'undici-types';
 
 import {QdmpApiError, QdmpTransportError} from './errors.js';
 import type {QdmpAuthScheme, QdmpHttpMethod} from './generated/route-meta.js';

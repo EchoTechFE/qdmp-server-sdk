@@ -1,4 +1,4 @@
-import type {Dispatcher} from 'undici';
+import type {Dispatcher} from 'undici-types';
 
 import {AuthModule} from './auth.js';
 import {QdmpValidationError} from './errors.js';
